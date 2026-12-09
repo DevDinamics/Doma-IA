@@ -1,0 +1,423 @@
+---
+// src/pages/blog/[slug].astro
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+
+// Artículos relacionados (prioriza misma categoría)
+const relatedPosts = blogPosts
+  .filter((p) => p.slug !== post.slug)
+  .sort((a, b) => (a.category === post.category ? -1 : 1))
+  .slice(0, 2);
+
+const shareUrl = `https://domahumans.com/blog/${post.slug}`;
+const linkedInShare = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
+---
+
+<Layout title={`${post.title} | Journal DOMA`} description={post.excerpt}>
+  <!-- Barra de progreso de lectura fija en el tope -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none">
+    <div
+      id="reading-progress"
+      class="h-full w-0 bg-gradient-to-r from-[#a100ff] via-[#906ef1] to-[#437ceb] transition-[width] duration-75 ease-out shadow-[0_0_12px_rgba(161,0,255,0.6)]"
+    ></div>
+  </div>
+
+  <main class="relative min-h-screen bg-slate-50 dark:bg-[#07070b] text-slate-900 dark:text-white overflow-x-clip transition-colors duration-300">
+    
+    <!-- Fondo arquitectónico sutil -->
+    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <div class="absolute top-[-140px] left-1/2 -translate-x-1/2 w-[500px] sm:w-[850px] h-[320px] bg-gradient-to-r from-[#a100ff]/12 via-[#906ef1]/10 to-[#437ceb]/12 blur-[130px] rounded-full"></div>
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,#00000006_1px,transparent_1px),linear-gradient(to_bottom,#00000006_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff04_1px,transparent_1px),linear-gradient(to_bottom,#ffffff04_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_75%_45%_at_50%_0%,#000_60%,transparent_100%)]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-28 lg:pb-24">
+      
+      <!-- Barra Superior Minimalista -->
+      <nav class="flex items-center justify-between gap-4 pb-8 border-b border-slate-200/70 dark:border-white/[0.07]">
+        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+          <a href="/" class="inline-block shrink-0 transition-opacity hover:opacity-75" aria-label="Ir al inicio de DOMA">
+            <img
+              src="/Logo_domanav.png"
+              alt="DOMA Logo"
+              class="h-5 sm:h-6 w-auto object-contain brightness-0 dark:brightness-100 transition-[filter] duration-300"
+            />
+          </a>
+         
+        </div>
+
+        <a
+          href="/blog"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 dark:bg-white/[0.04] backdrop-blur-md border border-slate-200/90 dark:border-white/10 font-gilroy font-semibold text-xs sm:text-sm text-slate-700 hover:text-[#a100ff] dark:text-gray-300 dark:hover:text-white hover:border-[#a100ff]/40 whitespace-nowrap shrink-0 transition-all duration-300 group"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0 transition-transform duration-300 group-hover:-translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Todos los artículos</span>
+        </a>
+      </nav>
+
+      <!-- HERO DEL ARTÍCULO -->
+      <header class="pt-10 sm:pt-14 pb-10 sm:pb-12 max-w-4xl mx-auto text-center space-y-6">
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs font-gilroy">
+          <span class="px-3.5 py-1 rounded-full bg-[#a100ff]/12 border border-[#a100ff]/25 text-[#a100ff] dark:text-[#c084fc] font-poppins font-bold uppercase tracking-[0.16em] text-[11px]">
+            {post.category}
+          </span>
+          <span class="px-3 py-1 rounded-full bg-white/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/10 text-slate-600 dark:text-gray-300 font-semibold">
+            {post.industry}
+          </span>
+          <span class="text-slate-400 dark:text-gray-600">•</span>
+          <span class="text-slate-500 dark:text-gray-400">{post.date}</span>
+          <span class="text-slate-400 dark:text-gray-600">•</span>
+          <span class="text-slate-500 dark:text-gray-400">{post.readTime}</span>
+        </div>
+
+        <h1 class="font-poppins font-extrabold text-3xl sm:text-4xl lg:text-[46px] tracking-tight leading-[1.3] sm:leading-[1.25] text-slate-900 dark:text-white">
+          {post.title}
+        </h1>
+
+        <p class="font-gilroy text-base sm:text-xl text-slate-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          {post.excerpt}
+        </p>
+      </header>
+
+      <!-- PORTADA CINEMATOGRÁFICA -->
+      <div class="relative max-w-5xl mx-auto mb-12 sm:mb-16">
+        <div class="absolute -inset-2 bg-gradient-to-r from-[#a100ff]/20 via-[#906ef1]/10 to-[#437ceb]/20 rounded-[36px] blur-2xl opacity-60 pointer-events-none"></div>
+        <div class="relative aspect-[16/9] sm:aspect-[21/10] w-full rounded-[24px] sm:rounded-[32px] overflow-hidden border border-slate-200/80 dark:border-white/10 bg-slate-200 dark:bg-white/5 shadow-2xl">
+          <img
+            src={post.image}
+            alt={post.imageAlt}
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+
+      <!-- CUERPO EDITORIAL + DOCK LATERAL (SOLO DESKTOP) -->
+      <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        
+        <!-- Dock Lateral Completo (Oculto en móvil, Sticky en Desktop) -->
+        <aside class="hidden lg:block lg:col-span-3 lg:sticky lg:top-10">
+          <div class="p-5 rounded-[24px] bg-white/80 dark:bg-[#101018]/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.08] space-y-5">
+            
+            <div class="flex items-center justify-between border-b border-slate-200/70 dark:border-white/[0.07] pb-4">
+              <span class="font-gilroy text-xs uppercase tracking-[0.16em] text-slate-500 dark:text-gray-400">
+                Lectura
+              </span>
+              <span data-progress-text class="font-poppins font-bold text-xs text-[#a100ff] dark:text-[#c084fc] tabular-nums">
+                0%
+              </span>
+            </div>
+
+            <div class="space-y-2.5">
+              <span class="block font-gilroy text-[11px] uppercase tracking-[0.16em] text-slate-500 dark:text-gray-400">
+                Tamaño de texto
+              </span>
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  id="font-normal-btn"
+                  type="button"
+                  class="py-1.5 rounded-xl text-xs font-poppins font-semibold border border-[#a100ff]/50 bg-[#a100ff]/10 text-[#a100ff] dark:text-[#c084fc] transition-all cursor-pointer"
+                >
+                  A · Normal
+                </button>
+                <button
+                  id="font-large-btn"
+                  type="button"
+                  class="py-1.5 rounded-xl text-xs font-poppins font-semibold border border-slate-200 dark:border-white/10 text-slate-600 dark:text-gray-400 hover:border-[#a100ff]/40 transition-all cursor-pointer"
+                >
+                  A+ · Grande
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+              <span class="block font-gilroy text-[11px] uppercase tracking-[0.16em] text-slate-500 dark:text-gray-400">
+                Compartir
+              </span>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-copy-btn
+                  data-url={shareUrl}
+                  class="flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] text-slate-700 dark:text-gray-200 font-gilroy font-semibold text-xs transition-colors cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                  </svg>
+                  <span data-copy-label>Copiar enlace</span>
+                </button>
+
+                <a
+                  href={linkedInShare}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Compartir en LinkedIn"
+                  class="w-9 h-9 shrink-0 rounded-xl bg-slate-100 hover:bg-[#437ceb] hover:text-white dark:bg-white/[0.06] dark:hover:bg-[#437ceb] text-slate-700 dark:text-gray-200 flex items-center justify-center transition-colors"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+
+        <!-- Columna Principal de Lectura -->
+        <article class="lg:col-span-9">
+          <div
+            id="article-prose"
+            class="space-y-7 font-gilroy text-base sm:text-[18px] text-slate-700 dark:text-gray-300 leading-[1.85] transition-all duration-300"
+          >
+            {post.content.map((paragraph, index) => (
+              <p class={index === 0 ? 'text-lg sm:text-[21px] text-slate-900 dark:text-white font-medium leading-[1.7] pb-2 border-b border-slate-200/70 dark:border-white/[0.07]' : ''}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
+
+          <!-- CTA Conversión Estilo DOMA -->
+          <div class="mt-14 relative rounded-[28px] p-7 sm:p-10 bg-[#0f0f17] border border-white/10 overflow-hidden shadow-2xl">
+            <div class="absolute -top-20 -right-16 w-64 h-64 bg-[#a100ff]/30 rounded-full blur-[90px] pointer-events-none"></div>
+            <div class="absolute -bottom-20 left-10 w-56 h-56 bg-[#437ceb]/25 rounded-full blur-[90px] pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+              <div class="space-y-2 max-w-lg">
+                <span class="inline-block font-poppins font-bold text-[11px] uppercase tracking-[0.2em] text-[#c084fc]">
+                  DOMA en tu operación
+                </span>
+                <h3 class="font-poppins font-extrabold text-xl sm:text-2xl text-white tracking-tight">
+                  Lleva un empleado digital a tu espacio físico
+                </h3>
+                <p class="font-gilroy text-sm text-gray-300 leading-relaxed">
+                  Descubre cómo nuestras soluciones para <strong class="text-white">{post.industry}</strong> resuelven consultas al instante y elevan la experiencia de tus visitantes.
+                </p>
+              </div>
+
+              <a
+                href="/#cta-final"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#a100ff] to-[#437ceb] text-white font-poppins font-semibold text-sm whitespace-nowrap shrink-0 shadow-[0_10px_25px_rgba(161,0,255,0.35)] hover:opacity-95 hover:-translate-y-0.5 transition-all duration-300"
+              >
+                <span>Agendar Demo</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ARTÍCULOS RELACIONADOS -->
+      {relatedPosts.length > 0 && (
+        <section class="max-w-5xl mx-auto mt-20 pt-12 border-t border-slate-200/80 dark:border-white/[0.08] space-y-8">
+          <div class="flex items-center justify-between">
+            <h2 class="font-poppins font-bold text-xl sm:text-2xl text-slate-900 dark:text-white tracking-tight">
+              Sigue leyendo
+            </h2>
+            <a
+              href="/blog"
+              class="font-gilroy font-semibold text-xs sm:text-sm text-[#a100ff] hover:text-[#437ceb] transition-colors"
+            >
+              Ver todo el Contenido →
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {relatedPosts.map((rel) => (
+              <a
+                href={`/blog/${rel.slug}`}
+                class="group flex flex-col sm:flex-row items-center gap-5 p-4 rounded-[26px] bg-white/85 dark:bg-[#101018]/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.08] hover:border-[#906ef1]/50 hover:-translate-y-1 transition-all duration-400"
+              >
+                <div class="w-full sm:w-36 h-44 sm:h-28 shrink-0 rounded-[18px] overflow-hidden bg-slate-200 dark:bg-white/5">
+                  <img
+                    src={rel.image}
+                    alt={rel.imageAlt}
+                    loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div class="space-y-2 w-full pr-1">
+                  <div class="flex items-center gap-2 text-[10px] font-poppins font-bold uppercase tracking-wider text-[#906ef1]">
+                    <span>{rel.category}</span>
+                    <span class="text-slate-400">•</span>
+                    <span class="text-slate-500 dark:text-gray-400 font-gilroy font-normal normal-case tracking-normal">
+                      {rel.readTime}
+                    </span>
+                  </div>
+                  <h3 class="font-poppins font-bold text-base text-slate-900 dark:text-white leading-snug group-hover:text-[#a100ff] dark:group-hover:text-[#c084fc] transition-colors line-clamp-2">
+                    {rel.title}
+                  </h3>
+                  <span class="inline-block font-gilroy text-xs text-slate-500 dark:text-gray-400">
+                    {rel.industry}
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+    </div>
+  </main>
+
+  <!-- MINI DOCK FLOTANTE INFERIOR (Solo Móvil y Tablet < lg) -->
+  <div class="lg:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40">
+    <div class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 dark:bg-[#14141f]/90 backdrop-blur-2xl border border-slate-200/90 dark:border-white/15 shadow-[0_12px_35px_rgba(0,0,0,0.18)] dark:shadow-[0_14px_35px_rgba(0,0,0,0.75)]">
+      
+      <!-- Porcentaje de lectura -->
+      <span
+        data-progress-text
+        class="font-poppins font-bold text-xs text-[#a100ff] dark:text-[#c084fc] tabular-nums pl-1 pr-1.5 min-w-[38px] text-center"
+      >
+        0%
+      </span>
+
+      <span class="h-4 w-px bg-slate-200 dark:bg-white/15"></span>
+
+      <!-- Toggle rápido de tamaño de letra (A / A+) -->
+      <button
+        id="mobile-font-toggle"
+        type="button"
+        aria-label="Cambiar tamaño de texto"
+        class="px-2.5 py-1 rounded-full font-poppins font-bold text-xs text-slate-700 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-white/10 active:scale-95 transition-all cursor-pointer"
+      >
+        A+
+      </button>
+
+      <span class="h-4 w-px bg-slate-200 dark:bg-white/15"></span>
+
+      <!-- Botón compacto Copiar Enlace -->
+      <button
+        type="button"
+        data-copy-btn
+        data-url={shareUrl}
+        aria-label="Copiar enlace del artículo"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-slate-700 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-white/10 font-gilroy font-semibold text-xs active:scale-95 transition-all cursor-pointer whitespace-nowrap"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </svg>
+        <span data-copy-label>Copiar</span>
+      </button>
+
+      <!-- LinkedIn mini -->
+      <a
+        href={linkedInShare}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Compartir en LinkedIn"
+        class="w-7 h-7 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-[#437ceb] hover:text-white text-slate-700 dark:text-gray-200 flex items-center justify-center transition-colors shrink-0"
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path>
+          <circle cx="4" cy="4" r="2"></circle>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <Footer />
+</Layout>
+
+<script>
+  // 1. Barra de progreso y porcentaje de lectura sincronizados (Desktop + Móvil)
+  const progressBar = document.getElementById('reading-progress');
+  const progressLabels = document.querySelectorAll('[data-progress-text]');
+
+  const updateProgress = () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+    if (progressBar) progressBar.style.width = `${percent}%`;
+    progressLabels.forEach((el) => {
+      el.textContent = `${percent}%`;
+    });
+  };
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // 2. Copiar enlace sincronizado en ambos docks
+  const copyButtons = document.querySelectorAll('[data-copy-btn]');
+
+  copyButtons.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const url = btn.getAttribute('data-url') || window.location.href;
+      const label = btn.querySelector('[data-copy-label]');
+      const originalText = label?.textContent || 'Copiar';
+
+      try {
+        await navigator.clipboard.writeText(url);
+        if (label) {
+          label.textContent = '¡Listo!';
+          setTimeout(() => {
+            label.textContent = originalText;
+          }, 2000);
+        }
+      } catch {
+        if (label) label.textContent = 'Error';
+      }
+    });
+  });
+
+  // 3. Control de tamaño de lectura sincronizado (Desktop + Toggle Móvil)
+  const prose = document.getElementById('article-prose');
+  const normalBtn = document.getElementById('font-normal-btn');
+  const largeBtn = document.getElementById('font-large-btn');
+  const mobileFontToggle = document.getElementById('mobile-font-toggle');
+
+  let isLargeFont = false;
+
+  const activeClasses = ['border-[#a100ff]/50', 'bg-[#a100ff]/10', 'text-[#a100ff]', 'dark:text-[#c084fc]'];
+  const inactiveClasses = ['border-slate-200', 'dark:border-white/10', 'text-slate-600', 'dark:text-gray-400'];
+
+  const applyFontSize = (large) => {
+    isLargeFont = large;
+
+    if (large) {
+      prose?.classList.remove('text-base', 'sm:text-[18px]');
+      prose?.classList.add('text-lg', 'sm:text-[21px]');
+      largeBtn?.classList.add(...activeClasses);
+      largeBtn?.classList.remove(...inactiveClasses);
+      normalBtn?.classList.remove(...activeClasses);
+      normalBtn?.classList.add(...inactiveClasses);
+      if (mobileFontToggle) {
+        mobileFontToggle.textContent = 'A';
+        mobileFontToggle.classList.add('text-[#a100ff]', 'dark:text-[#c084fc]', 'bg-[#a100ff]/10');
+      }
+    } else {
+      prose?.classList.remove('text-lg', 'sm:text-[21px]');
+      prose?.classList.add('text-base', 'sm:text-[18px]');
+      normalBtn?.classList.add(...activeClasses);
+      normalBtn?.classList.remove(...inactiveClasses);
+      largeBtn?.classList.remove(...activeClasses);
+      largeBtn?.classList.add(...inactiveClasses);
+      if (mobileFontToggle) {
+        mobileFontToggle.textContent = 'A+';
+        mobileFontToggle.classList.remove('text-[#a100ff]', 'dark:text-[#c084fc]', 'bg-[#a100ff]/10');
+      }
+    }
+  };
+
+  normalBtn?.addEventListener('click', () => applyFontSize(false));
+  largeBtn?.addEventListener('click', () => applyFontSize(true));
+  mobileFontToggle?.addEventListener('click', () => applyFontSize(!isLargeFont));
+</script>

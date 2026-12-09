@@ -10,12 +10,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Leer payload JSON
+// 1. Leer payload JSON o Form-Data
 $inputJSON = file_get_contents('php://input');
 $data = json_decode($inputJSON, true);
 
 if (!$data) {
-    // Si viene por form-data convencional
     $data = $_POST;
 }
 
@@ -25,14 +24,14 @@ $empresa  = trim($data['empresa'] ?? '');
 $puesto   = trim($data['puesto'] ?? '');
 $tamano   = trim($data['tamano'] ?? '');
 
-// Validación de campos requeridos
+// 2. Validación de campos obligatorios
 if (empty($nombre) || empty($email) || empty($empresa) || empty($puesto) || empty($tamano)) {
     http_response_code(400);
     echo json_encode(['success' => false, 'message' => 'Todos los campos son obligatorios.']);
     exit;
 }
 
-// Validación estricta de correo personal / gratuito
+// 3. Validación de correo y filtro corporativo
 $blockedDomains = [
     'gmail.com', 'googlemail.com', 'yahoo.com', 'yahoo.es', 'hotmail.com',
     'outlook.com', 'live.com', 'icloud.com', 'proton.me', 'protonmail.com',
@@ -53,11 +52,15 @@ if (in_array($domain, $blockedDomains)) {
     exit;
 }
 
-// correo de destino ////
-
-$to = 'diego.delgado@qualtop.com'; 
+// 4. Parámetros de envío
+$to = 'vnhaux@qualtop.com';
 $subject = "Nueva Solicitud de Demo: {$empresa} - {$nombre}";
 
+// Remitente alineado al dominio de cPanel para evitar rechazos SPF/DKIM
+$fromEmail = 'noreply@domahumans.com'; 
+$fromName  = 'DOMA Leads';
+
+// 5. Construcción de plantilla HTML (Debe ir ANTES de enviar)
 $htmlBody = '
 <!DOCTYPE html>
 <html lang="es">
@@ -67,7 +70,6 @@ $htmlBody = '
 </head>
 <body style="margin: 0; padding: 30px 10px; background-color: #0a0a0f; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; color: #ffffff;">
   <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 600px; background-color: #12111c; border-radius: 24px; border: 1px solid rgba(255,255,255,0.12); overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
-    <!-- Header con resplandor púrpura -->
     <tr>
       <td style="padding: 40px 36px 20px 36px; background: linear-gradient(135deg, rgba(161,0,255,0.2) 0%, rgba(67,124,235,0.1) 100%); text-align: left;">
         <span style="display: inline-block; padding: 6px 14px; background: linear-gradient(90deg, #8a00ff, #437ceb); border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #ffffff;">NUEVO PROSPECTO</span>
@@ -75,8 +77,6 @@ $htmlBody = '
         <p style="margin: 0; font-size: 14px; color: #a0a0ba;">Un prospecto calificado completó el formulario web de DOMA.</p>
       </td>
     </tr>
-
-    <!-- Datos del Prospecto -->
     <tr>
       <td style="padding: 28px 36px;">
         <table width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -101,8 +101,6 @@ $htmlBody = '
             <td style="padding: 10px 0; font-size: 15px; color: #a100ff; font-weight: 700; text-align: right;">' . htmlspecialchars($tamano) . ' empleados</td>
           </tr>
         </table>
-
-        <!-- Botón de Acción Directo -->
         <div style="margin-top: 32px; text-align: center;">
           <a href="mailto:' . htmlspecialchars($email) . '?subject=Re:%20Demo%20DOMA%20-%20' . urlencode($empresa) . '" style="display: inline-block; padding: 14px 28px; background: linear-gradient(90deg, #a100ff, #437ceb); color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 999px; box-shadow: 0 4px 18px rgba(161,0,255,0.4);">
             Responder Directamente al Prospecto
@@ -110,8 +108,6 @@ $htmlBody = '
         </div>
       </td>
     </tr>
-
-    <!-- Footer del Correo -->
     <tr>
       <td style="padding: 20px 36px 30px 36px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: #58586f;">
         DOMA — Digital Sales Executive para el mundo físico.<br>
@@ -123,19 +119,28 @@ $htmlBody = '
 </html>
 ';
 
-// Cabeceras MIME para HTML
-$headers  = "MIME-Version: 1.0\r\n";
-$headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-$headers .= "From: DOMA Leads <notificaciones@doma.ai>\r\n";
-$headers .= "Reply-To: {$nombre} <{$email}>\r\n";
-$headers .= "X-Mailer: PHP/" . phpversion();
+// 6. Cabeceras limpias con terminaciones CRLF conformes a RFC
+$headers   = [];
+$headers[] = 'MIME-Version: 1.0';
+$headers[] = 'Content-type: text/html; charset=UTF-8';
+$headers[] = "From: {$fromName} <{$fromEmail}>";
+$headers[] = "Reply-To: {$nombre} <{$email}>";
+$headers[] = 'X-Mailer: PHP/' . phpversion();
 
-$sent = @mail($to, $subject, $htmlBody, $headers);
+$headersStr = implode("\r\n", $headers) . "\r\n";
+$additionalParams = "-f{$fromEmail}";
+
+// 7. Envío único autenticado por envelope sender
+$sent = @mail($to, $subject, $htmlBody, $headersStr, $additionalParams);
 
 if ($sent) {
     echo json_encode(['success' => true, 'message' => 'Solicitud enviada con éxito.']);
 } else {
-    // Si la función mail() local no tiene SMTP configurado en el servidor dev, devolvemos error manejable
+    $lastError = error_get_last();
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'No se pudo enviar el correo en este momento.']);
+    echo json_encode([
+        'success' => false, 
+        'message' => 'No se pudo enviar el correo en este momento.',
+        'debug' => $lastError ? $lastError['message'] : 'Función mail() devolvió false.'
+    ]);
 }

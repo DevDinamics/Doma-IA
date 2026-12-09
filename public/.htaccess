@@ -1,16 +1,73 @@
+# ===============================================================
+# 1. COMPRESIÓN GZIP / DEFLATE (Acelera la descarga de red)
+# ===============================================================
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript text/javascript
+  AddOutputFilterByType DEFLATE application/json application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+  AddOutputFilterByType DEFLATE font/woff2 font/woff application/font-woff2
+</IfModule>
+
+# ===============================================================
+# 2. CACHÉ DEL NAVEGADOR (Safari, Chrome y móviles)
+# ===============================================================
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+
+  # HTML siempre fresco para cambios rápidos
+  ExpiresByType text/html "access plus 0 seconds"
+
+  # JavaScript y CSS de Astro (con hash único)
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+
+  # Imágenes estáticas y WebP
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+
+  # Videos MP4 (ASSET 1 y 2)
+  ExpiresByType video/mp4 "access plus 1 month"
+
+  # Fuentes tipográficas (Poppins, Gilroy)
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+</IfModule>
+
+# ===============================================================
+# 3. ENCABEZADOS DE CONTROL DE CACHÉ
+# ===============================================================
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "max-age=0, no-cache, no-store, must-revalidate"
+  </FilesMatch>
+
+  <FilesMatch "\.(js|css|webp|png|jpg|jpeg|woff2)$">
+    Header set Cache-Control "max-age=31536000, public, immutable"
+  </FilesMatch>
+</IfModule>
+
+# ===============================================================
+# 4. REGLAS DE REESCRITURA (Tus reglas originales)
+# ===============================================================
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # 1. Forzar conexión segura HTTPS (el candadito)
+  # 1. Forzar conexión segura HTTPS
   RewriteCond %{HTTPS} off
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # 2. Rutas limpias (Quitar la extensión .html para que se vea profesional)
+  # 2. Rutas limpias (Quitar extensión .html)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.*)$ $1.html [L,QSA]
   
-  # 3. Redirigir errores 404 al inicio (por si alguien escribe mal la ruta)
+  # 3. Redirigir errores 404 al inicio
   ErrorDocument 404 /index.html
 </IfModule>

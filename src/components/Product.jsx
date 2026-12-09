@@ -100,90 +100,95 @@ export default function Product() {
           </div>
         </div>
 
-        {/* ========================================================= */}
+{/* ========================================================= */}
         {/* VERSIÓN ESCRITORIO (lg+): DISEÑO SIMÉTRICO CON TÓTEM     */}
         {/* ========================================================= */}
-        <div className="hidden lg:flex flex-row items-center justify-center max-w-5xl mx-auto">
+        <div className="hidden lg:flex flex-row items-center justify-between max-w-6xl xl:max-w-7xl mx-auto gap-4">
           
           {/* Columna Izquierda (01, 03, 05) */}
-          <div className="w-5/12 flex flex-col justify-between items-end h-[620px] py-6">
+          <div className="w-[35%] flex flex-col justify-between items-end h-[700px] xl:h-[800px] py-8">
             
             {/* 01. Presencia */}
             <div className="flex flex-row items-center justify-end gap-3 text-right w-full">
-              <div className="max-w-[230px]">
-                <h4 className="font-poppins font-semibold text-lg text-slate-900 dark:text-white mb-0.5">
+              <div className="max-w-[260px] xl:max-w-[300px]">
+                <h4 className="font-poppins font-semibold text-lg xl:text-xl text-slate-900 dark:text-white mb-1">
                   {steps[0].title}
                 </h4>
-                <p className="font-gilroy font-normal text-sm text-slate-600 dark:text-gray-400 leading-snug">
+                <p className="font-gilroy font-normal text-sm xl:text-base text-slate-600 dark:text-gray-400 leading-snug">
                   {steps[0].desc}
                 </p>
               </div>
-              <div className="w-14 border-b-2 border-dotted border-[#8257e6]/70"></div>
-              <div className="w-14 h-14 rounded-2xl bg-[#8257e6] text-white font-poppins font-semibold text-xl flex items-center justify-center shrink-0 shadow-[0_4px_16px_rgba(130,87,230,0.35)] leading-none select-none">
+              <div className="w-10 xl:w-14 border-b-2 border-dotted border-[#8257e6]/70"></div>
+              <div className="w-14 h-14 xl:w-16 xl:h-16 rounded-2xl bg-[#8257e6] text-white font-poppins font-semibold text-xl xl:text-2xl flex items-center justify-center shrink-0 shadow-[0_4px_16px_rgba(130,87,230,0.35)] leading-none select-none">
                 {steps[0].num}
               </div>
             </div>
 
             {/* 03. Contexto e información */}
             <div className="flex flex-row items-center justify-end gap-3 text-right w-full">
-              <div className="max-w-[230px]">
-                <h4 className="font-poppins font-semibold text-lg text-slate-900 dark:text-white mb-0.5">
+              <div className="max-w-[260px] xl:max-w-[300px]">
+                <h4 className="font-poppins font-semibold text-lg xl:text-xl text-slate-900 dark:text-white mb-1">
                   {steps[2].title}
                 </h4>
-                <p className="font-gilroy font-normal text-sm text-slate-600 dark:text-gray-400 leading-snug">
+                <p className="font-gilroy font-normal text-sm xl:text-base text-slate-600 dark:text-gray-400 leading-snug">
                   {steps[2].desc}
                 </p>
               </div>
-              <div className="w-14 border-b-2 border-dotted border-[#8257e6]/70"></div>
-              <div className="w-14 h-14 rounded-2xl bg-[#8257e6] text-white font-poppins font-semibold text-xl flex items-center justify-center shrink-0 shadow-[0_4px_16px_rgba(130,87,230,0.35)] leading-none select-none">
+              <div className="w-10 xl:w-14 border-b-2 border-dotted border-[#8257e6]/70"></div>
+              <div className="w-14 h-14 xl:w-16 xl:h-16 rounded-2xl bg-[#8257e6] text-white font-poppins font-semibold text-xl xl:text-2xl flex items-center justify-center shrink-0 shadow-[0_4px_16px_rgba(130,87,230,0.35)] leading-none select-none">
                 {steps[2].num}
               </div>
             </div>
 
             {/* 05. Resolución o derivación */}
             <div className="flex flex-row items-center justify-end gap-3 text-right w-full">
-              <div className="max-w-[230px]">
-                <h4 className="font-poppins font-semibold text-lg text-slate-900 dark:text-white mb-0.5">
+              <div className="max-w-[260px] xl:max-w-[300px]">
+                <h4 className="font-poppins font-semibold text-lg xl:text-xl text-slate-900 dark:text-white mb-1">
                   {steps[4].title}
                 </h4>
-                <p className="font-gilroy font-normal text-sm text-slate-600 dark:text-gray-400 leading-snug">
+                <p className="font-gilroy font-normal text-sm xl:text-base text-slate-600 dark:text-gray-400 leading-snug">
                   {steps[4].desc}
                 </p>
               </div>
-              <div className="w-14 border-b-2 border-dotted border-[#8257e6]/70"></div>
-              <div className="w-14 h-14 rounded-2xl bg-[#8257e6] text-white font-poppins font-semibold text-xl flex items-center justify-center shrink-0 shadow-[0_4px_16px_rgba(130,87,230,0.35)] leading-none select-none">
+              <div className="w-10 xl:w-14 border-b-2 border-dotted border-[#8257e6]/70"></div>
+              <div className="w-14 h-14 xl:w-16 xl:h-16 rounded-2xl bg-[#8257e6] text-white font-poppins font-semibold text-xl xl:text-2xl flex items-center justify-center shrink-0 shadow-[0_4px_16px_rgba(130,87,230,0.35)] leading-none select-none">
                 {steps[4].num}
               </div>
             </div>
 
           </div>
 
-          {/* Columna Central: Tótem */}
-          <div className="w-auto flex justify-center items-center px-4">
-            <div className="relative w-[320px] xl:w-[340px] flex items-center justify-center">
-              <div className="absolute inset-0 bg-[#8257e6]/10 rounded-2xl blur-xl pointer-events-none"></div>
+{/* Columna Central: Tótem GIGANTE (Zoom Forzado) */}
+          <div className="w-[30%] flex justify-center items-center px-2">
+            <div className="relative w-full flex items-center justify-center">
+              
+              {/* Glow ampliado para acompañar el nuevo tamaño de la imagen */}
+              <div className="absolute inset-0 bg-[#8257e6]/15 rounded-3xl blur-3xl pointer-events-none scale-150"></div>
+              
               <img 
                 src="/TOTEM DOMA SITIO.webp" 
                 alt="Tótem DOMA — Empleado Digital"
-                className="relative z-10 w-full h-auto object-contain max-h-[660px] drop-shadow-[0_15px_35px_rgba(0,0,0,0.2)] dark:drop-shadow-[0_15px_35px_rgba(0,0,0,0.6)] select-none pointer-events-none transition-all duration-300"
+                /* La clave está aquí: scale-125 (25% más grande) y xl:scale-[1.4] (40% más grande) con origin-center */
+                className="relative z-10 w-full h-auto object-contain scale-125 xl:scale-[1.4] origin-center drop-shadow-[0_20px_45px_rgba(0,0,0,0.3)] dark:drop-shadow-[0_25px_50px_rgba(0,0,0,0.75)] select-none pointer-events-none transition-all duration-500"
               />
+              
             </div>
           </div>
 
           {/* Columna Derecha (02, 04) */}
-          <div className="w-5/12 flex flex-col justify-around items-start h-[620px] py-16">
+          <div className="w-[35%] flex flex-col justify-around items-start h-[700px] xl:h-[800px] py-16">
             
             {/* 02. Conversación */}
             <div className="flex items-center justify-start gap-3 text-left w-full">
-              <div className="w-14 h-14 rounded-2xl bg-[#8257e6] text-white font-poppins font-semibold text-xl flex items-center justify-center shrink-0 shadow-[0_4px_16px_rgba(130,87,230,0.35)] leading-none select-none">
+              <div className="w-14 h-14 xl:w-16 xl:h-16 rounded-2xl bg-[#8257e6] text-white font-poppins font-semibold text-xl xl:text-2xl flex items-center justify-center shrink-0 shadow-[0_4px_16px_rgba(130,87,230,0.35)] leading-none select-none">
                 {steps[1].num}
               </div>
-              <div className="w-14 border-b-2 border-dotted border-[#8257e6]/70"></div>
-              <div className="max-w-[230px]">
-                <h4 className="font-poppins font-semibold text-lg text-slate-900 dark:text-white mb-0.5">
+              <div className="w-10 xl:w-14 border-b-2 border-dotted border-[#8257e6]/70"></div>
+              <div className="max-w-[260px] xl:max-w-[300px]">
+                <h4 className="font-poppins font-semibold text-lg xl:text-xl text-slate-900 dark:text-white mb-1">
                   {steps[1].title}
                 </h4>
-                <p className="font-gilroy font-normal text-sm text-slate-600 dark:text-gray-400 leading-snug">
+                <p className="font-gilroy font-normal text-sm xl:text-base text-slate-600 dark:text-gray-400 leading-snug">
                   {steps[1].desc}
                 </p>
               </div>
@@ -191,15 +196,15 @@ export default function Product() {
 
             {/* 04. Apoyo visual */}
             <div className="flex items-center justify-start gap-3 text-left w-full">
-              <div className="w-14 h-14 rounded-2xl bg-[#8257e6] text-white font-poppins font-semibold text-xl flex items-center justify-center shrink-0 shadow-[0_4px_16px_rgba(130,87,230,0.35)] leading-none select-none">
+              <div className="w-14 h-14 xl:w-16 xl:h-16 rounded-2xl bg-[#8257e6] text-white font-poppins font-semibold text-xl xl:text-2xl flex items-center justify-center shrink-0 shadow-[0_4px_16px_rgba(130,87,230,0.35)] leading-none select-none">
                 {steps[3].num}
               </div>
-              <div className="w-14 border-b-2 border-dotted border-[#8257e6]/70"></div>
-              <div className="max-w-[230px]">
-                <h4 className="font-poppins font-semibold text-lg text-slate-900 dark:text-white mb-0.5">
+              <div className="w-10 xl:w-14 border-b-2 border-dotted border-[#8257e6]/70"></div>
+              <div className="max-w-[260px] xl:max-w-[300px]">
+                <h4 className="font-poppins font-semibold text-lg xl:text-xl text-slate-900 dark:text-white mb-1">
                   {steps[3].title}
                 </h4>
-                <p className="font-gilroy font-normal text-sm text-slate-600 dark:text-gray-400 leading-snug">
+                <p className="font-gilroy font-normal text-sm xl:text-base text-slate-600 dark:text-gray-400 leading-snug">
                   {steps[3].desc}
                 </p>
               </div>

@@ -4,7 +4,7 @@
 
 <section 
   id="hero" 
-  class="relative min-h-[68vh] sm:min-h-[72vh] lg:min-h-[75vh] xl:min-h-[78vh] flex items-center pt-20 pb-4 sm:pt-24 sm:pb-6 lg:pt-24 lg:pb-8 overflow-hidden bg-slate-50 dark:bg-[#0a0a0f]"
+  class="relative min-h-[88vh] sm:min-h-[80vh] lg:min-h-[75vh] xl:min-h-[78vh] flex items-center pt-20 pb-4 sm:pt-24 sm:pb-6 lg:pt-24 lg:pb-8 overflow-hidden bg-slate-50 dark:bg-[#0a0a0f]"
 >
   
   <!-- Luces y efectos ambientales estáticos acelerados por GPU -->
@@ -18,8 +18,43 @@
       style="transform: translateZ(0);"
     ></div>
     
-    <!-- Cuadrícula técnica sutil -->
-    <div class="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:3rem_3rem] lg:bg-[size:3.75rem_3.75rem] [mask-image:radial-gradient(ellipse:80%_60%_at_50%_40%,#000_75%,transparent_100%)]"></div>
+    <!-- Cuadrícula técnica sutil (corregí la sintaxis del mask-image: ellipse_80%_60%_at_50%_40%) -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:3rem_3rem] lg:bg-[size:3.75rem_3.75rem] [mask-image:radial-gradient(ellipse_80%_60%_at_50%_40%,#000_75%,transparent_100%)]"></div>
+  </div>
+
+  <!-- ============ TÓTEM SOLO RESPONSIVO (detrás del texto) ============ -->
+  <div
+    class="lg:hidden absolute inset-0 z-[1] flex items-end justify-center pointer-events-none overflow-hidden"
+    aria-hidden="true"
+  >
+    <!-- Halo de luz detrás del tótem para separarlo del fondo -->
+    <div class="absolute bottom-[8%] left-1/2 -translate-x-1/2 w-[75%] aspect-square rounded-full bg-[#a100ff]/20 dark:bg-[#a100ff]/30 blur-[70px]"></div>
+
+    <div
+      class="relative h-[88%] sm:h-[92%] flex items-end justify-center"
+      style="
+        -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+      "
+    >
+      <img
+        id="hero-totem-image-mobile"
+        src="/Doma-Respoms.webp"
+        alt=""
+        width="500"
+        height="600"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+        class="w-auto h-full object-contain object-bottom opacity-80 dark:opacity-70 transition-all duration-300"
+  style="transform: translateZ(0); -webkit-backface-visibility: hidden;"
+/>
+    </div>
+
+    <!-- Velo suave detrás de la zona de texto para mantener la legibilidad -->
+<div class="absolute inset-0 bg-gradient-to-b from-slate-50/40 via-slate-50/10 to-transparent dark:from-[#0a0a0f]/40 dark:via-[#0a0a0f]/10 dark:to-transparent"></div>
+    <!-- Fade inferior hacia la siguiente sección -->
+    <div class="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-slate-50 dark:from-[#0a0a0f] to-transparent"></div>
   </div>
 
   <div class="container mx-auto px-4 sm:px-6 relative z-10 w-full">
@@ -28,7 +63,7 @@
       <!-- Columna izquierda: Textos -->
       <div class="w-full lg:flex-[1.2] flex flex-col items-center text-center lg:items-start lg:text-left max-w-xl lg:max-w-2xl relative z-10">        
         
-        <!-- TÍTULO H1: Poppins ExtraBold -->
+        <!-- TÍTULO H1: Poppins ExtraBold (sin resplandor) -->
         <h1 
           id="hero-stroke-heading"
           class="font-poppins font-extrabold tracking-tight mb-3 lg:mb-4 flex flex-col items-center lg:items-start w-full select-none"
@@ -55,43 +90,45 @@
           ></span>
         </h1>
         
-        <!-- Párrafo descriptivo -->
-        <p class="font-gilroy font-normal text-sm sm:text-base lg:text-lg text-slate-600 dark:text-gray-400 max-w-xl leading-relaxed animate-apple-sequent">
-          Una experiencia de atención que combina <span class="text-slate-900 dark:text-white font-semibold">inteligencia y conversación natural</span> con la información y operación de tu empresa.
-        </p>
+<!-- Párrafo descriptivo -->
+<p class="relative z-10 font-gilroy font-normal text-sm sm:text-base lg:text-lg text-slate-800 dark:text-gray-200 lg:text-slate-600 lg:dark:text-gray-400 max-w-xl leading-relaxed animate-apple-sequent">
+  
+  <!-- Mancha de luz difuminada detrás del texto (solo responsivo) -->
+  <span class="absolute -inset-y-3 -inset-x-4 sm:-inset-x-8 bg-white/60 dark:bg-[#0a0a0f]/50 blur-lg rounded-full -z-10 lg:hidden pointer-events-none"></span>
+  
+  Una experiencia de atención que combina <span class="text-black dark:text-white font-semibold">inteligencia y conversación natural</span> con la información y operación de tu empresa.
+</p>
 
       </div>
 
-     <!-- Columna derecha: Tótem DOMA optimizado con fade inferior invisible -->
-<div class="hidden lg:flex flex-1 w-full relative justify-center items-end self-end max-w-md xl:max-w-lg animate-avatar-enter">
-  <div 
-    class="relative w-full flex items-end justify-center h-[380px] lg:h-[440px] xl:h-[500px] overflow-hidden"
-    style="
-      -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
-      mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
-    "
-  >
-    <img 
-      id="hero-totem-image"
-      src="/TOTEM DOMA SITIO 3.webp" 
-      alt="Tótem DOMA Inteligencia Artificial"
-      width="500"
-      height="600"
-      loading="eager"
-      decoding="async"
-      fetchpriority="high"
-      class="relative z-10 w-auto h-full object-contain object-bottom drop-shadow-[0_15px_35px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_20px_45px_rgba(161,0,255,0.22)] transition-transform duration-500 hover:scale-[1.02]"
-      style="transform: translateZ(0); -webkit-backface-visibility: hidden;"
-    />
+      <!-- Columna derecha: Tótem DOMA (solo escritorio, sin cambios) -->
+      <div class="hidden lg:flex flex-1 w-full relative justify-center items-end self-end max-w-md xl:max-w-lg animate-avatar-enter">
+        <div 
+          class="relative w-full flex items-end justify-center h-[380px] lg:h-[440px] xl:h-[500px] overflow-hidden"
+          style="
+            -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+            mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+          "
+        >
+          <img 
+            id="hero-totem-image"
+            src="/TOTEM DOMA SITIO 3.webp" 
+            alt="Tótem DOMA Inteligencia Artificial"
+            width="500"
+            height="600"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+            class="relative z-10 w-auto h-full object-contain object-bottom drop-shadow-[0_15px_35px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_20px_45px_rgba(161,0,255,0.22)] transition-transform duration-500 hover:scale-[1.02]"
+            style="transform: translateZ(0); -webkit-backface-visibility: hidden;"
+          />
 
-    <!-- Overlay complementario para asegurar una transición imperceptible con el fondo -->
-    <div class="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-slate-50 dark:from-[#0a0a0f] to-transparent pointer-events-none z-20"></div>
-  </div>
-</div>
+          <div class="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-slate-50 dark:from-[#0a0a0f] to-transparent pointer-events-none z-20"></div>
+        </div>
+      </div>
 
     </div>
   </div>
-
 
 </section>
 

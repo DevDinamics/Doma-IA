@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import WhatsAppWidget from '../components/WhatsAppWidget.jsx';
 import ScrollToTop from '../components/ScrollToTop.astro';
 
 // 1. Props estrictas y ampliadas
@@ -60,7 +59,19 @@ const organizationSchema = {
 <!doctype html>
 <html lang="es" class="scroll-smooth dark">
   <head>
-    <!-- Script crítico anti-parpadeo de tema (Ejecución inmediata en el DOM) -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    {/* --- OPTIMIZACIÓN LCP: PRECARGA DE IMAGEN DEL HERO --- */}
+    <link rel="preload" as="image" href="/TOTEM DOMA SITIO 3.webp" type="image/webp" fetchpriority="high" />
+
+    {/* --- PRECONNECTS: GOOGLE FONTS Y TAG MANAGER --- */}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+
+    <!-- Script crítico anti-parpadeo de tema -->
     <script is:inline>
       const theme = (() => {
         if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
@@ -69,7 +80,7 @@ const organizationSchema = {
         if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
           return 'dark';
         }
-        return 'dark'; // Predeterminado en oscuro
+        return 'dark'; 
       })();
 
       if (theme === 'light') {
@@ -79,10 +90,6 @@ const organizationSchema = {
       }
     </script>
 
-    <!-- Preconnect / DNS-Prefetch para Core Web Vitals -->
-    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
-    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-
     <!-- Google Tag Manager -->
     <script is:inline>
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -91,10 +98,7 @@ const organizationSchema = {
       'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
       })(window,document,'script','dataLayer','GTM-PV376BQT');
     </script>
-    <!-- End Google Tag Manager -->
 
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#0a0a0f" id="meta-theme-color" />
 
@@ -160,13 +164,12 @@ const organizationSchema = {
 
     <slot name="head" />
   </head>
-  <body class="bg-slate-50 text-slate-900 dark:bg-[#0a0a0f] dark:text-white font-gilroy antialiased overflow-x-hidden ">
+  <body class="bg-slate-50 text-slate-900 dark:bg-[#0a0a0f] dark:text-white font-gilroy antialiased overflow-x-hidden">
     <!-- Google Tag Manager (noscript) -->
     <noscript>
       <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PV376BQT"
       height="0" width="0" style="display:none;visibility:hidden"></iframe>
     </noscript>
-    <!-- End Google Tag Manager (noscript) -->
 
     <slot />
     <ScrollToTop />

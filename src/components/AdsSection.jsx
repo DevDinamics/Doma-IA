@@ -268,11 +268,9 @@ export default function AdsSection() {
             Tu nuevo <span className="text-[#a100ff]">canal de comunicación</span>
           </h2>
 
-          <p className="font-gilroy font-normal text-base sm:text-lg lg:text-[19px] text-slate-600 dark:text-gray-300 leading-relaxed max-w-2xl text-pretty">
-            <span className="text-[#a100ff] font-bold">DOMA</span> está presente en el momento en que un usuario interactúa con tu marca. <span className="text-[#a100ff] font-bold">DOMA</span> puede mostrar{' '}
-            <span className="text-[#a100ff] font-semibold">promociones</span> o{' '}
-            <span className="text-[#a100ff] font-semibold">campañas</span> de acuerdo a tus necesidades sin interrumpir la conversación.
-          </p>
+          <p className="font-gilroy font-normal text-base sm:text-lg lg:text-[19px] text-slate-600 dark:text-gray-300 leading-relaxed max-w-none sm:whitespace-nowrap">
+  <span className="text-[#a100ff] font-bold">DOMA</span> está presente en el momento en que un usuario interactúa con tu marca.
+</p>
         </div>
 
         {/* Etiqueta superior de las modalidades */}

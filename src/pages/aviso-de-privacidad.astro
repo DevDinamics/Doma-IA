@@ -1,0 +1,366 @@
+---
+// src/pages/aviso-de-privacidad.astro
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Aviso de Privacidad Integral | DOMA" 
+  description="Aviso de Privacidad Integral de domahumans.com (DOMA), conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares."
+>
+  <main class="privacy-wrapper relative min-h-screen pt-8 sm:pt-14 pb-20 px-4 sm:px-6 overflow-hidden transition-colors duration-300">
+    
+    <!-- Luces ambientales de marca -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[320px] sm:w-[600px] h-[240px] sm:h-[300px] bg-[#a100ff]/10 dark:bg-[#a100ff]/15 rounded-full blur-[110px] pointer-events-none"></div>
+    <div class="absolute top-40 right-[-10%] w-[260px] sm:w-[350px] h-[260px] sm:h-[350px] bg-[#437ceb]/10 dark:bg-[#437ceb]/15 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+      
+      <!-- Barra Superior Minimalista (Logo + Botón Píldora en una sola línea) -->
+      <nav class="flex items-center justify-between gap-4 mb-8 sm:mb-10 px-1 sm:px-2">
+        <a href="/" class="inline-block shrink-0 transition-opacity hover:opacity-80" aria-label="Ir al inicio de DOMA">
+          <img 
+            src="/Logo_domanav.png" 
+            alt="DOMA Logo" 
+            class="privacy-logo h-6 sm:h-7 w-auto object-contain transition-[filter] duration-300"
+          />
+        </a>
+
+        <a 
+          href="/" 
+          class="privacy-pill inline-flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md font-gilroy font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 transition-all duration-300 group"
+        >
+          <svg class="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:-translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Volver al inicio</span>
+        </a>
+      </nav>
+
+      <!-- Tarjeta Principal -->
+      <article class="privacy-card backdrop-blur-3xl rounded-[28px] sm:rounded-[40px] p-6 sm:p-12 md:p-16 transition-colors duration-300">
+        
+        <!-- Encabezado -->
+        <header class="privacy-divider pb-6 sm:pb-8 mb-8 sm:mb-10">
+          
+          <h1 class="privacy-title font-poppins font-extrabold text-2xl sm:text-4xl lg:text-5xl tracking-tight leading-tight mb-3">
+            Aviso de Privacidad <span class="text-[#a100ff]">Integral</span>
+          </h1>
+          <p class="privacy-muted font-gilroy text-xs sm:text-sm">
+            Última actualización: diciembre de 2026
+          </p>
+        </header>
+
+        <!-- Contenido Legal -->
+        <div class="privacy-body space-y-8 sm:space-y-10 font-gilroy text-sm sm:text-base leading-relaxed">
+          
+          <!-- 1. Responsable del tratamiento -->
+          <section class="space-y-3">
+            <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
+              1. Responsable del tratamiento
+            </h2>
+            <p>
+              <a href="https://domahumans.com" class="text-[#437ceb] hover:underline font-semibold">domahumans.com</a> (en adelante, "DOMA"), con domicilio para recibir notificaciones en Gob. Agustín Vicente Eguía 46, Piso 2, Col. San Miguel Chapultepec I Sección, Miguel Hidalgo, C.P. 11850, CDMX, es responsable del tratamiento y protección de sus datos personales, de conformidad con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y demás disposiciones aplicables.
+            </p>
+            <p>
+              Correo de contacto: <a href="mailto:soporte@domahumans.com" class="text-[#a100ff] font-semibold hover:underline">soporte@domahumans.com</a>.
+            </p>
+          </section>
+
+          <br />
+
+          <!-- 2. Datos personales que recabamos -->
+          <section class="space-y-3">
+            <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
+              2. Datos personales que recabamos
+            </h2>
+            <p>
+              Para las finalidades establecidas en el presente Aviso de Privacidad, DOMA podrá recabar y tratar las siguientes categorías de datos personales:
+            </p>
+            <ul class="list-disc pl-5 sm:pl-6 space-y-2">
+              <li><strong class="privacy-strong">Datos de imagen y voz:</strong> imagen, voz y contenido de las interacciones realizadas mediante nuestros dispositivos y soluciones de inteligencia artificial.</li>
+              <li><strong class="privacy-strong">Datos de identificación y contacto:</strong> nombre completo, correo electrónico, número de teléfono, empresa, puesto y número de empleados.</li>
+              <li><strong class="privacy-strong">Datos técnicos y de navegación:</strong> dirección IP, tipo de dispositivo, navegador, sistema operativo, ubicación geográfica aproximada, identificadores digitales, páginas visitadas y registros de interacción con nuestro sitio web.</li>
+              <li><strong class="privacy-strong">Datos demográficos y de intereses:</strong> información sobre grupos de edad, género, intereses y comportamiento digital obtenida mediante herramientas de analítica y medición de audiencias.</li>
+            </ul>
+            <p>
+              DOMA no solicita datos personales sensibles ni utiliza la imagen o voz de los usuarios con fines de identificación biométrica.
+            </p>
+          </section>
+
+          <br />
+
+          <!-- 3. Finalidades del tratamiento -->
+          <section class="space-y-4">
+            <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
+              3. Finalidades del tratamiento
+            </h2>
+            
+            <div class="space-y-3">
+              <h3 class="privacy-subheading font-poppins font-semibold text-sm sm:text-base">
+                Finalidades primarias
+              </h3>
+              <p>
+                Los datos personales recabados serán utilizados para la prestación de servicios de atención, orientación y asesoría sobre la operación de los establecimientos a los que el usuario acuda, los cuales incluyen, pero no están limitados a:
+              </p>
+              <ul class="list-disc pl-5 sm:pl-6 space-y-1.5">
+                <li>Información de productos y servicios.</li>
+                <li>Horarios de servicio.</li>
+                <li>Trámites y requisitos.</li>
+                <li>Ubicaciones, directorios y mapas.</li>
+              </ul>
+              <p>
+                Lo anterior, de conformidad con la información, los lineamientos y las condiciones establecidas por cada proveedor de servicios o establecimiento para el cual DOMA opere sus soluciones y del que el titular sea usuario, visitante o cliente.
+              </p>
+              <p>
+                Asimismo, los datos de contacto podrán utilizarse para atender las solicitudes de información y demostraciones de las soluciones de DOMA.
+              </p>
+            </div>
+
+            <div class="space-y-3 pt-2">
+              <h3 class="privacy-subheading font-poppins font-semibold text-sm sm:text-base">
+                Finalidades secundarias
+              </h3>
+              <ul class="list-disc pl-5 sm:pl-6 space-y-1.5">
+                <li>Generación de estadísticas e indicadores sobre el desempeño del servicio.</li>
+                <li>Análisis del tráfico, comportamiento de navegación y optimización del sitio web.</li>
+                <li>Medición, análisis y segmentación de audiencias digitales.</li>
+                <li>Medición de conversiones, atribución y optimización de campañas publicitarias.</li>
+                <li>Personalización de publicidad, generación de audiencias y remarketing.</li>
+                <li>Envío de información comercial, novedades, invitaciones y comunicaciones relacionadas con DOMA.</li>
+              </ul>
+              <p>
+                Los datos de imagen, voz y contenido de las conversaciones obtenidos mediante los puntos de atención de DOMA no serán utilizados para fines publicitarios ni para la creación de audiencias de remarketing.
+              </p>
+            </div>
+          </section>
+
+          <br />
+
+          <!-- 4. Limitación del tratamiento para finalidades secundarias -->
+          <section class="space-y-3">
+            <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
+              4. Limitación del tratamiento para finalidades secundarias
+            </h2>
+            <p>
+              El titular podrá manifestar su negativa al tratamiento de sus datos personales para las finalidades secundarias desde el momento de su recopilación o en cualquier momento posterior, enviando una solicitud a <a href="mailto:soporte@domahumans.com" class="text-[#a100ff] font-semibold hover:underline">soporte@domahumans.com</a> o mediante los mecanismos de gestión de preferencias disponibles en nuestro sitio web.
+            </p>
+            <p>
+              La negativa al tratamiento para estas finalidades no afectará la prestación de los servicios solicitados.
+            </p>
+          </section>
+
+          <br />
+
+          <!-- 5. Uso de cookies y tecnologías de seguimiento -->
+          <section class="space-y-3">
+            <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
+              5. Uso de cookies y tecnologías de seguimiento
+            </h2>
+            <p>
+              El sitio web de DOMA utiliza cookies, etiquetas, píxeles, identificadores digitales y tecnologías similares para facilitar su funcionamiento, analizar el comportamiento de navegación, medir audiencias y evaluar el desempeño de sus campañas publicitarias.
+            </p>
+            <p>
+              DOMA podrá utilizar herramientas y servicios tecnológicos de terceros, incluyendo Google Analytics, Google Signals, Google Ads, Google Tag Manager y Google reCAPTCHA.
+            </p>
+            <p>
+              DOMA y sus proveedores tecnológicos podrán utilizar de manera conjunta cookies e identificadores propios y de terceros para recopilar y procesar información relacionada con las interacciones de los usuarios en nuestro sitio web.
+            </p>
+            <p>
+              Mediante Google Signals, Google podrá asociar información de navegación con señales de usuarios que hayan iniciado sesión en su cuenta de Google y habilitado la personalización de anuncios, permitiendo generar informes agregados sobre características demográficas, intereses y comportamiento de las audiencias.
+            </p>
+            <p>
+              DOMA podrá utilizar funcionalidades de medición de conversiones mejoradas que permitan compartir datos de contacto proporcionados directamente por los usuarios con Google mediante mecanismos de hash criptográfico, para fines de medición y atribución publicitaria, conforme a las preferencias de consentimiento y la normativa aplicable.
+            </p>
+            <p>
+              El titular podrá administrar, rechazar o modificar sus preferencias de seguimiento mediante los siguientes mecanismos:
+            </p>
+            <ul class="list-disc pl-5 sm:pl-6 space-y-1.5">
+              <li>Configuración de preferencias de cookies del sitio web.</li>
+              <li>Configuración de privacidad de su navegador.</li>
+              <li>Centro de anuncios de Google: <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer" class="text-[#437ceb] hover:underline break-all">https://myadcenter.google.com/</a></li>
+              <li>Complemento de inhabilitación de Google Analytics: <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" class="text-[#437ceb] hover:underline break-all">https://tools.google.com/dlpage/gaoptout</a></li>
+            </ul>
+            <p>
+              Para conocer más sobre el tratamiento de información realizado por Google, podrá consultar:
+            </p>
+            <ul class="list-disc pl-5 sm:pl-6 space-y-1.5">
+              <li>Política de Privacidad de Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-[#437ceb] hover:underline break-all">https://policies.google.com/privacy</a></li>
+              <li>Uso de información por parte de Google en sitios y aplicaciones: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" class="text-[#437ceb] hover:underline break-all">https://policies.google.com/technologies/partner-sites</a></li>
+            </ul>
+          </section>
+
+          <br />
+
+          <!-- 6. Transferencia y uso compartido de datos personales -->
+          <section class="space-y-3">
+            <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
+              6. Transferencia y uso compartido de datos personales
+            </h2>
+            <p>
+              Los datos de imagen, voz y contenido de las interacciones obtenidos mediante los puntos de atención podrán ser tratados por DOMA o sus empresas relacionadas exclusivamente para las finalidades primarias establecidas en el presente Aviso de Privacidad.
+            </p>
+            <p>
+              Los datos de contacto y navegación obtenidos mediante nuestros canales digitales podrán ser tratados por DOMA o sus empresas relacionadas para las finalidades primarias y secundarias expresamente establecidas en este aviso, respetando las preferencias de consentimiento del titular.
+            </p>
+            <p>
+              DOMA podrá compartir datos de navegación y, cuando corresponda, datos de contacto con proveedores de servicios de analítica, medición y publicidad digital, incluyendo Google, tanto en México como en el extranjero, para las finalidades descritas en este aviso.
+            </p>
+            <p>
+              Cuando una transferencia de datos personales requiera el consentimiento del titular, DOMA lo recabará mediante los mecanismos correspondientes antes de efectuarla.
+            </p>
+          </section>
+
+          <br />
+
+          <!-- 7. Derechos ARCO y revocación del consentimiento -->
+          <section class="space-y-3">
+            <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
+              7. Derechos ARCO y revocación del consentimiento
+            </h2>
+            <p>
+              El titular tiene derecho a acceder, rectificar, cancelar u oponerse al tratamiento de sus datos personales (Derechos ARCO), así como a revocar su consentimiento o limitar el uso y divulgación de su información.
+            </p>
+            <p>
+              Para ejercer estos derechos, deberá enviar una solicitud a <a href="mailto:soporte@domahumans.com" class="text-[#a100ff] font-semibold hover:underline">soporte@domahumans.com</a> que incluya:
+            </p>
+            <ul class="list-disc pl-5 sm:pl-6 space-y-1.5 li-[#a100ff] ">
+              <li>Nombre completo y medio para recibir notificaciones.</li>
+              <li>Documentación que acredite su identidad o representación legal.</li>
+              <li>Descripción clara y precisa de los datos personales y del derecho que desea ejercer.</li>
+              <li>Información adicional que facilite la localización de sus datos personales, cuando corresponda.</li>
+            </ul>
+            <p>
+              DOMA atenderá las solicitudes conforme a los procedimientos y plazos establecidos en la legislación aplicable.
+            </p>
+          </section>
+
+          <br />
+
+          <!-- 8. Conservación y protección de los datos personales -->
+          <section class="space-y-3">
+            <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
+              8. Conservación y protección de los datos personales
+            </h2>
+            <p>
+              Los datos personales serán conservados durante el tiempo necesario para cumplir con las finalidades para las cuales fueron recabados y las obligaciones legales aplicables.
+            </p>
+            <p>
+              DOMA implementará medidas de seguridad administrativas, técnicas y físicas destinadas a proteger los datos personales contra daño, pérdida, alteración, destrucción, acceso o tratamiento no autorizado.
+            </p>
+          </section>
+
+          <br />
+
+          <!-- 9. Modificaciones al Aviso de Privacidad -->
+          <section class="space-y-3">
+            <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
+              9. Modificaciones al Aviso de Privacidad
+            </h2>
+            <p>
+              DOMA podrá realizar modificaciones o actualizaciones al presente Aviso de Privacidad en cualquier momento y sin previo aviso. En caso de realizar cambios, su comunicación será realizada mediante su publicación en <a href="https://domahumans.com" class="text-[#437ceb] hover:underline">https://domahumans.com</a>, indicando la fecha de su última actualización.
+            </p>
+          </section>
+
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  /* ================= MODO CLARO (Por defecto) ================= */
+  .privacy-wrapper {
+    background-color: #f8fafc;
+  }
+  .privacy-logo {
+    filter: brightness(0);
+  }
+  .privacy-pill {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(203, 213, 225, 0.85);
+    color: #1e293b;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  }
+  .privacy-pill:hover {
+    border-color: rgba(161, 0, 255, 0.45);
+    color: #a100ff;
+  }
+  .privacy-card {
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+  }
+  .privacy-divider {
+    border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+  }
+  .privacy-title,
+  .privacy-heading,
+  .privacy-strong {
+    color: #0f172a;
+  }
+  .privacy-subheading {
+    color: #1e293b;
+  }
+  .privacy-muted {
+    color: #64748b;
+  }
+  .privacy-body {
+    color: #334155;
+  }
+
+  /* ================= MODO OSCURO (Heredado del Layout) ================= */
+  :global(.dark) .privacy-wrapper,
+  :global([data-theme="dark"]) .privacy-wrapper {
+    background-color: #0a0a0f;
+  }
+  :global(.dark) .privacy-logo,
+  :global([data-theme="dark"]) .privacy-logo {
+    filter: brightness(1);
+  }
+  :global(.dark) .privacy-pill,
+  :global([data-theme="dark"]) .privacy-pill {
+    background-color: rgba(18, 18, 26, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f1f5f9;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+  :global(.dark) .privacy-pill:hover,
+  :global([data-theme="dark"]) .privacy-pill:hover {
+    border-color: rgba(161, 0, 255, 0.6);
+    color: #c084fc;
+  }
+  :global(.dark) .privacy-card,
+  :global([data-theme="dark"]) .privacy-card {
+    background-color: rgba(15, 15, 21, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+  }
+  :global(.dark) .privacy-divider,
+  :global([data-theme="dark"]) .privacy-divider {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  :global(.dark) .privacy-title,
+  :global([data-theme="dark"]) .privacy-title,
+  :global(.dark) .privacy-heading,
+  :global([data-theme="dark"]) .privacy-heading,
+  :global(.dark) .privacy-strong,
+  :global([data-theme="dark"]) .privacy-strong {
+    color: #ffffff;
+  }
+  :global(.dark) .privacy-subheading,
+  :global([data-theme="dark"]) .privacy-subheading {
+    color: #e2e8f0;
+  }
+  :global(.dark) .privacy-muted,
+  :global([data-theme="dark"]) .privacy-muted {
+    color: #94a3b8;
+  }
+  :global(.dark) .privacy-body,
+  :global([data-theme="dark"]) .privacy-body {
+    color: #cbd5e1;
+  }
+</style>

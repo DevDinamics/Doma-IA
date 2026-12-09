@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 
-// Sub-componente para cada tarjeta individual con estética Bento y tipografía del manual
+// Sub-componente para cada tarjeta individual con centrado óptico y Bento Grid
 const MetricCard = ({ 
   target, 
   prefix = "", 
@@ -8,8 +8,8 @@ const MetricCard = ({
   unit = "",
   text, 
   staticValue = null,
-  textColorClass = "text-slate-900 dark:text-white",
-  glowColor = "from-[#a100ff]/20", 
+  textColorClass = "text-[#906ef1]", 
+  glowColor = "from-[#906ef1]/25", 
   delay = 0 
 }) => {
   const [count, setCount] = useState(0);
@@ -67,7 +67,7 @@ const MetricCard = ({
         transitionDelay: `${delay}ms`,
         transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)'
       }}
-      className={`group relative p-7 sm:p-8 xl:p-9 rounded-[28px] sm:rounded-[32px] bg-white/80 dark:bg-[#12121a]/70 backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.07] flex flex-col items-center justify-between text-center overflow-hidden transition-all duration-1000 will-change-transform
+      className={`group relative p-6 py-10 sm:p-7 xl:p-8 min-h-[200px] sm:min-h-[240px] rounded-[28px] sm:rounded-[32px] bg-white/80 dark:bg-[#12121a]/70 backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.07] flex flex-col items-center justify-center text-center overflow-hidden transition-all duration-1000 will-change-transform gap-3.5 sm:gap-4
         ${isVisible 
           ? 'translate-y-0 scale-100 opacity-100 blur-0' 
           : 'translate-y-12 scale-[0.94] opacity-0 blur-md'}
@@ -77,24 +77,24 @@ const MetricCard = ({
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-slate-300 dark:via-white/25 to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-500"></div>
       <div className={`absolute -top-24 left-1/2 -translate-x-1/2 w-48 h-48 bg-gradient-to-b ${glowColor} to-transparent rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none`}></div>
 
-      {/* Cifra principal: Poppins ExtraBold según manual */}
-      <div className="relative z-10 flex items-baseline justify-center gap-1.5 my-2 sm:my-3 w-full">
+      {/* Cifra principal: text-5xl en móvil */}
+      <div className="relative z-10 flex items-baseline justify-center gap-1.5 w-full">
         <span 
-          className={`font-poppins font-extrabold text-4xl sm:text-5xl lg:text-[44px] xl:text-[54px] tracking-tight leading-none tabular-nums transition-transform duration-500 ease-out group-hover:scale-[1.03] ${textColorClass}`}
+          className={`font-poppins font-extrabold text-5xl sm:text-4xl lg:text-3xl xl:text-[42px] tracking-tight leading-tight tabular-nums transition-transform duration-500 ease-out group-hover:scale-[1.03] ${textColorClass}`}
         >
           {staticValue ? staticValue : `${prefix}${count}${suffix}`}
         </span>
 
-        {/* Unidad: Poppins SemiBold según manual */}
+        {/* Unidad */}
         {unit && (
-          <span className={`font-poppins font-semibold text-lg sm:text-xl xl:text-2xl tracking-normal ${textColorClass}`}>
+          <span className={`font-poppins font-semibold text-base sm:text-base xl:text-lg tracking-normal ${textColorClass}`}>
             {unit}
           </span>
         )}
       </div>
 
-      {/* Descripción / Caption: Gilroy Regular / Light según manual */}
-      <p className="relative z-10 font-gilroy font-normal text-slate-500 dark:text-gray-400 text-[11px] sm:text-xs uppercase tracking-[0.16em] leading-relaxed max-w-[230px] mt-3 group-hover:text-slate-800 dark:group-hover:text-gray-200">
+      {/* Descripción legible */}
+      <p className="relative z-10 font-gilroy font-normal text-slate-500 dark:text-gray-400 text-xs sm:text-[11px] xl:text-xs uppercase tracking-[0.14em] leading-relaxed max-w-[260px] sm:max-w-[210px] group-hover:text-slate-800 dark:group-hover:text-gray-200 m-0">
         {text}
       </p>
     </div>
@@ -124,12 +124,12 @@ export default function MetricsGrid() {
   return (
     <section id="metrics" className="relative pt-6 pb-20 sm:pt-8 sm:pb-28 lg:pt-10 lg:pb-32 px-4 sm:px-6 bg-slate-50 dark:bg-[#0a0a0f] overflow-hidden">
       
-      {/* Línea divisoria superior sutil */}
+      {/* Línea divisoria superior */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-px bg-gradient-to-r from-transparent via-slate-300/40 dark:via-white/10 to-transparent"></div>
 
       <div className="max-w-6xl xl:max-w-7xl mx-auto relative z-10">
         
-        {/* Encabezado: Subtítulo de sección con Poppins Bold según manual */}
+        {/* Encabezado */}
         <div 
           ref={headerRef}
           style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
@@ -145,40 +145,44 @@ export default function MetricsGrid() {
           </h2>
         </div>
 
-        {/* Retícula Bento Responsiva */}
+        {/* Retícula Bento Responsiva Intercalada (Violeta / Azul / Violeta / Azul) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          {/* 1. Violeta */}
           <MetricCard 
-            staticValue="1 de cada 2"
-            text="clientes abandonan a una marca tras una mala experiencia" 
-            textColorClass="text-[#a100ff]"
-            glowColor="from-[#a100ff]/25"
+            staticValue="75%"
+            text="de los clientes esperan recibir atención dentro de los primeros 5 minutos." 
+            textColorClass="text-[#906ef1]"
+            glowColor="from-[#906ef1]/25"
             delay={100}
           />
+          {/* 2. Azul */}
           <MetricCard 
             target={70} 
             suffix="%" 
             text="De las consultas en sucursal nunca reciben respuesta" 
-            textColorClass="text-[#906ef7]"
-            glowColor="from-[#906ef7]/25"
+            textColorClass="text-[#437ceb]"
+            glowColor="from-[#437ceb]/25"
             delay={220}
           />
+          {/* 3. Violeta */}
           <MetricCard 
             target={30} 
             prefix="~"
             suffix="%" 
             text="Rotación anual de personal operativo" 
-            textColorClass="text-[#437ceb]"
-            glowColor="from-[#437ceb]/25"
+            textColorClass="text-[#906ef1]"
+            glowColor="from-[#906ef1]/25"
             delay={340}
           />
+          {/* 4. Azul */}
           <MetricCard 
             target={200} 
             prefix="$"
             suffix="K"
             unit="MXN"
             text="Costo promedio por reemplazar una posición" 
-            textColorClass="text-[#a100ff]"
-            glowColor="from-[#a100ff]/30"
+            textColorClass="text-[#437ceb]"
+            glowColor="from-[#437ceb]/25"
             delay={460}
           />
         </div>

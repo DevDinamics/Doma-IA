@@ -1,0 +1,28 @@
+# DOMA — Digital Sales Executive para el Mundo Físico
+
+> DOMA es una solución de empleado digital interactivo para espacios físicos que combina inteligencia artificial, visión computacional y voz natural para transformar la atención al cliente, ventas y soporte en puntos de contacto presenciales (tótems interactivos).
+
+## Descripción General
+En el entorno digital, las empresas operan con disponibilidad 24/7 y asistencia automatizada continua; sin embargo, en el mundo físico la primera línea suele enfrentar desatención de consultas y alta rotación de personal operativo. DOMA resuelve esta brecha situando un representante digital impulsado por IA en quioscos y tótems presenciales.
+
+## ¿Cómo Funciona?
+1. **Presencia:** El tótem detecta la cercanía del usuario mediante sensores/cámaras y activa proactivamente la interacción.
+2. **Conversación Natural:** El usuario se comunica por voz libremente, sin necesidad de navegar menús estáticos ni pantallas complejas.
+3. **Contexto e Información Aprobada:** Interpreta la consulta en tiempo real y ofrece respuestas alineadas con las políticas corporativas de la marca.
+4. **Apoyo Visual Dinámico:** Muestra imágenes de producto, planos de sucursales, mapas y códigos QR en pantalla cuando agiliza la resolución.
+5. **Resolución o Derivación:** Resuelve la transacción en el punto o transfiere al cliente con el personal humano adecuado junto con todo el contexto recabado.
+
+## Casos de Uso
+- **Retail y Tiendas:** Guía de productos, inventario en tiempo real, promociones activas y cobro asistido.
+- **Banca y Servicios Financieros:** Orientación sobre trámites, apertura de cuentas y canalización a ventanillas específicas.
+- **Espacios Corporativos y Eventos:** Registro de visitas, recepción autónoma y señalización interactiva.
+
+## Preguntas Frecuentes (FAQ)
+- **¿Sustituye al personal humano?** No, complementa y fortalece la primera línea de atención, absorbiendo consultas repetitivas para que el equipo humano gestione casos de alto valor.
+- **¿Qué hardware requiere?** Es compatible con tótems y quioscos digitales de formato vertical equipados con pantalla táctil, cámara y micrófono.
+- **¿Cómo se integra con los sistemas de la empresa?** Se conecta mediante APIs seguras a bases de conocimiento corporativas, CRMs y sistemas de gestión interna.
+
+## Contacto y Solicitud de Demostración
+- **Sitio Web:** https://domahumans.com
+- **Agendar Demo:** https://domahumans.com/#cta-final
+- **Contacto Comercial:** vnhaux@qualtop.com

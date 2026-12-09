@@ -1,4 +1,24 @@
+# robots.txt para DOMA (domahumans.com)
 User-agent: *
 Allow: /
+Disallow: /send-mail.php
+Disallow: /api/
 
+# Rastreadores principales de IA y LLMs
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Sitemap oficial
 Sitemap: https://domahumans.com/sitemap-index.xml
