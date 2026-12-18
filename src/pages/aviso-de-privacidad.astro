@@ -16,8 +16,8 @@ import Footer from '../components/Footer.astro';
 
     <div class="max-w-4xl mx-auto relative z-10">
       
-      <!-- Barra Superior Minimalista (Logo + Botón Píldora en una sola línea) -->
-      <nav class="flex items-center justify-between gap-4 mb-8 sm:mb-10 px-1 sm:px-2">
+      <!-- Barra Superior Minimalista (Logo + Botón Tema + Botón Píldora en una sola línea) -->
+      <nav class="flex items-center justify-between gap-3 sm:gap-4 mb-8 sm:mb-10 px-1 sm:px-2">
         <a href="/" class="inline-block shrink-0 transition-opacity hover:opacity-80" aria-label="Ir al inicio de DOMA">
           <img 
             src="/Logo_domanav.png" 
@@ -26,16 +26,38 @@ import Footer from '../components/Footer.astro';
           />
         </a>
 
-        <a 
-          href="/" 
-          class="privacy-pill inline-flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md font-gilroy font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 transition-all duration-300 group"
-        >
-          <svg class="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:-translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>Volver al inicio</span>
-        </a>
+        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <!-- Botón Selector de Tema (Mismo estilo que Navbar) -->
+          <button 
+            id="privacy-theme-toggle" 
+            type="button" 
+            aria-label="Cambiar tema"
+            class="privacy-theme-btn w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md active:scale-90 transition-all duration-200 cursor-pointer"
+          >
+            <!-- Icono de Sol -->
+            <svg id="privacy-icon-sun" class="w-4 h-4 transition-transform duration-300 rotate-0 scale-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+
+            <!-- Icono de Luna -->
+            <svg id="privacy-icon-moon" class="w-4 h-4 hidden transition-transform duration-300 -rotate-90 scale-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Botón Volver al Inicio -->
+          <a 
+            href="/" 
+            class="privacy-pill inline-flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md font-gilroy font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 transition-all duration-300 group"
+          >
+            <svg class="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:-translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver al inicio</span>
+          </a>
+        </div>
       </nav>
 
       <!-- Tarjeta Principal -->
@@ -58,7 +80,7 @@ import Footer from '../components/Footer.astro';
           <!-- 1. Responsable del tratamiento -->
           <section class="space-y-3">
             <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
-              1. Responsable del tratamiento
+1. Responsable del tratamiento
             </h2>
             <p>
               <a href="https://domahumans.com" class="text-[#437ceb] hover:underline font-semibold">domahumans.com</a> (en adelante, "DOMA"), con domicilio para recibir notificaciones en Gob. Agustín Vicente Eguía 46, Piso 2, Col. San Miguel Chapultepec I Sección, Miguel Hidalgo, C.P. 11850, CDMX, es responsable del tratamiento y protección de sus datos personales, de conformidad con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y demás disposiciones aplicables.
@@ -73,7 +95,7 @@ import Footer from '../components/Footer.astro';
           <!-- 2. Datos personales que recabamos -->
           <section class="space-y-3">
             <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
-              2. Datos personales que recabamos
+2. Datos personales que recabamos
             </h2>
             <p>
               Para las finalidades establecidas en el presente Aviso de Privacidad, DOMA podrá recabar y tratar las siguientes categorías de datos personales:
@@ -94,7 +116,7 @@ import Footer from '../components/Footer.astro';
           <!-- 3. Finalidades del tratamiento -->
           <section class="space-y-4">
             <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
-              3. Finalidades del tratamiento
+3. Finalidades del tratamiento
             </h2>
             
             <div class="space-y-3">
@@ -141,7 +163,7 @@ import Footer from '../components/Footer.astro';
           <!-- 4. Limitación del tratamiento para finalidades secundarias -->
           <section class="space-y-3">
             <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
-              4. Limitación del tratamiento para finalidades secundarias
+4. Limitación del tratamiento para finalidades secundarias
             </h2>
             <p>
               El titular podrá manifestar su negativa al tratamiento de sus datos personales para las finalidades secundarias desde el momento de su recopilación o en cualquier momento posterior, enviando una solicitud a <a href="mailto:soporte@domahumans.com" class="text-[#a100ff] font-semibold hover:underline">soporte@domahumans.com</a> o mediante los mecanismos de gestión de preferencias disponibles en nuestro sitio web.
@@ -156,7 +178,7 @@ import Footer from '../components/Footer.astro';
           <!-- 5. Uso de cookies y tecnologías de seguimiento -->
           <section class="space-y-3">
             <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
-              5. Uso de cookies y tecnologías de seguimiento
+5. Uso de cookies y tecnologías de seguimiento
             </h2>
             <p>
               El sitio web de DOMA utiliza cookies, etiquetas, píxeles, identificadores digitales y tecnologías similares para facilitar su funcionamiento, analizar el comportamiento de navegación, medir audiencias y evaluar el desempeño de sus campañas publicitarias.
@@ -196,7 +218,7 @@ import Footer from '../components/Footer.astro';
           <!-- 6. Transferencia y uso compartido de datos personales -->
           <section class="space-y-3">
             <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
-              6. Transferencia y uso compartido de datos personales
+6. Transferencia y uso compartido de datos personales
             </h2>
             <p>
               Los datos de imagen, voz y contenido de las interacciones obtenidos mediante los puntos de atención podrán ser tratados por DOMA o sus empresas relacionadas exclusivamente para las finalidades primarias establecidas en el presente Aviso de Privacidad.
@@ -217,7 +239,7 @@ import Footer from '../components/Footer.astro';
           <!-- 7. Derechos ARCO y revocación del consentimiento -->
           <section class="space-y-3">
             <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
-              7. Derechos ARCO y revocación del consentimiento
+7. Derechos ARCO y revocación del consentimiento
             </h2>
             <p>
               El titular tiene derecho a acceder, rectificar, cancelar u oponerse al tratamiento de sus datos personales (Derechos ARCO), así como a revocar su consentimiento o limitar el uso y divulgación de su información.
@@ -241,7 +263,7 @@ import Footer from '../components/Footer.astro';
           <!-- 8. Conservación y protección de los datos personales -->
           <section class="space-y-3">
             <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
-              8. Conservación y protección de los datos personales
+8. Conservación y protección de los datos personales
             </h2>
             <p>
               Los datos personales serán conservados durante el tiempo necesario para cumplir con las finalidades para las cuales fueron recabados y las obligaciones legales aplicables.
@@ -256,7 +278,7 @@ import Footer from '../components/Footer.astro';
           <!-- 9. Modificaciones al Aviso de Privacidad -->
           <section class="space-y-3">
             <h2 class="privacy-heading font-poppins font-bold text-base sm:text-xl">
-              9. Modificaciones al Aviso de Privacidad
+9. Modificaciones al Aviso de Privacidad
             </h2>
             <p>
               DOMA podrá realizar modificaciones o actualizaciones al presente Aviso de Privacidad en cualquier momento y sin previo aviso. En caso de realizar cambios, su comunicación será realizada mediante su publicación en <a href="https://domahumans.com" class="text-[#437ceb] hover:underline">https://domahumans.com</a>, indicando la fecha de su última actualización.
@@ -271,6 +293,30 @@ import Footer from '../components/Footer.astro';
   <Footer />
 </Layout>
 
+<style is:global>
+  /* Reglas para View Transition radial (igual que en Navbar) */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+    display: block;
+    height: 100%;
+  }
+
+  ::view-transition-old(root) {
+    z-index: 1;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 9999;
+  }
+
+  .theme-transitioning,
+  .theme-transitioning * {
+    transition: none !important;
+  }
+</style>
+
 <style>
   /* ================= MODO CLARO (Por defecto) ================= */
   .privacy-wrapper {
@@ -279,12 +325,14 @@ import Footer from '../components/Footer.astro';
   .privacy-logo {
     filter: brightness(0);
   }
+  .privacy-theme-btn,
   .privacy-pill {
     background-color: rgba(255, 255, 255, 0.9);
     border: 1px solid rgba(203, 213, 225, 0.85);
     color: #1e293b;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
   }
+  .privacy-theme-btn:hover,
   .privacy-pill:hover {
     border-color: rgba(161, 0, 255, 0.45);
     color: #a100ff;
@@ -312,7 +360,7 @@ import Footer from '../components/Footer.astro';
     color: #334155;
   }
 
-  /* ================= MODO OSCURO (Heredado del Layout) ================= */
+  /* ================= MODO OSCURO ================= */
   :global(.dark) .privacy-wrapper,
   :global([data-theme="dark"]) .privacy-wrapper {
     background-color: #0a0a0f;
@@ -321,6 +369,8 @@ import Footer from '../components/Footer.astro';
   :global([data-theme="dark"]) .privacy-logo {
     filter: brightness(1);
   }
+  :global(.dark) .privacy-theme-btn,
+  :global([data-theme="dark"]) .privacy-theme-btn,
   :global(.dark) .privacy-pill,
   :global([data-theme="dark"]) .privacy-pill {
     background-color: rgba(18, 18, 26, 0.85);
@@ -328,6 +378,8 @@ import Footer from '../components/Footer.astro';
     color: #f1f5f9;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
   }
+  :global(.dark) .privacy-theme-btn:hover,
+  :global([data-theme="dark"]) .privacy-theme-btn:hover,
   :global(.dark) .privacy-pill:hover,
   :global([data-theme="dark"]) .privacy-pill:hover {
     border-color: rgba(161, 0, 255, 0.6);
@@ -364,3 +416,73 @@ import Footer from '../components/Footer.astro';
     color: #cbd5e1;
   }
 </style>
+
+<script is:inline>
+  const privacyThemeToggle = document.getElementById('privacy-theme-toggle');
+  const privacyIconSun = document.getElementById('privacy-icon-sun');
+  const privacyIconMoon = document.getElementById('privacy-icon-moon');
+
+  const updatePrivacyIcons = (isDark) => {
+    if (isDark) {
+      privacyIconSun?.classList.remove('hidden');
+      privacyIconSun?.classList.add('rotate-0', 'scale-100');
+      privacyIconMoon?.classList.add('hidden');
+    } else {
+      privacyIconMoon?.classList.remove('hidden');
+      privacyIconMoon?.classList.add('rotate-0', 'scale-100');
+      privacyIconSun?.classList.add('hidden');
+    }
+  };
+
+  // Sincroniza el icono inicial con el tema activo
+  const isInitialDark = document.documentElement.classList.contains('dark');
+  updatePrivacyIcons(isInitialDark);
+
+  privacyThemeToggle?.addEventListener('click', () => {
+    const rect = privacyThemeToggle.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const applyTheme = () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      updatePrivacyIcons(isDark);
+    };
+
+    if (!document.startViewTransition) {
+      applyTheme();
+      return;
+    }
+
+    document.documentElement.classList.add('theme-transitioning');
+
+    const transition = document.startViewTransition(() => {
+      applyTheme();
+    });
+
+    transition.ready.then(() => {
+      const anim = document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`
+          ]
+        },
+        {
+          duration: 480,
+          easing: 'ease-in-out',
+          pseudoElement: '::view-transition-new(root)'
+        }
+      );
+
+      anim.onfinish = () => {
+        document.documentElement.classList.remove('theme-transitioning');
+      };
+    });
+  });
+</script>

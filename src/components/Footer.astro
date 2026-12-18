@@ -72,6 +72,15 @@ const currentYear = new Date().getFullYear();
             <li><a href="/#faq" class="font-gilroy font-normal text-slate-600 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors text-sm">FAQ</a></li>
             <li><a href="mailto:hola@doma.ai" class="font-gilroy font-normal text-slate-600 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors text-sm">Contacto</a></li>
             <li><a href="/aviso-de-privacidad" class="font-gilroy font-normal text-slate-600 hover:text-[#a100ff] dark:text-gray-400 dark:hover:text-[#a100ff] transition-colors text-sm">Aviso de Privacidad</a></li>
+            <li>
+              <button 
+                type="button" 
+                data-open-cookie-settings 
+                class="font-gilroy font-normal text-slate-600 hover:text-[#a100ff] dark:text-gray-400 dark:hover:text-[#a100ff] transition-colors text-sm text-left cursor-pointer"
+              >
+                Preferencias de cookies
+              </button>
+            </li>
           </ul>
         </div>
 
@@ -94,19 +103,27 @@ const currentYear = new Date().getFullYear();
         </div>
       </div>
 
-      {/* Bottom Bar: Copyright y Aviso de Privacidad */}
+      {/* Bottom Bar: Copyright, Aviso de Privacidad y Preferencias de Cookies */}
       <div class="pt-8 border-t border-slate-200/80 dark:border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 relative z-40">
         <p class="font-gilroy font-normal text-slate-500 dark:text-gray-500 text-sm text-center sm:text-left">
           © {currentYear} DOMA. Todos los derechos reservados.
         </p>
 
-        <div class="flex items-center gap-6">
+        <div class="flex flex-wrap items-center justify-center gap-6">
           <a 
             href="/aviso-de-privacidad" 
             class="font-gilroy font-normal text-slate-500 hover:text-[#a100ff] dark:text-gray-400 dark:hover:text-[#a100ff] transition-colors text-sm underline-offset-4 hover:underline"
           >
             Aviso de Privacidad
           </a>
+
+          <button 
+            type="button" 
+            data-open-cookie-settings
+            class="font-gilroy font-normal text-slate-500 hover:text-[#a100ff] dark:text-gray-400 dark:hover:text-[#a100ff] transition-colors text-sm underline-offset-4 hover:underline cursor-pointer"
+          >
+            Preferencias de cookies
+          </button>
         </div>
       </div>
 

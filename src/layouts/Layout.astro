@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import ScrollToTop from '../components/ScrollToTop.astro';
+import CookieBanner from '../components/CookieBanner.astro';
 
 // 1. Props estrictas y ampliadas
 interface Props {
@@ -172,6 +173,7 @@ const organizationSchema = {
     </noscript>
 
     <slot />
+    <CookieBanner />
     <ScrollToTop />
   </body>
 </html>

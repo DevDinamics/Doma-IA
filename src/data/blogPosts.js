@@ -9,7 +9,7 @@ export const BLOG_CATEGORIES = [
 ];
 
 export const blogPosts = [
-  {
+{
     slug: 'comprar-en-linea-es-rapido-por-que-clientes-siguen-acudiendo-a-tienda',
     title: 'Comprar en línea es rápido, ¿por qué los clientes siguen acudiendo a tienda?',
     excerpt:
@@ -20,12 +20,12 @@ export const blogPosts = [
     readTime: '5 min de lectura',
     featured: true,
     // Soporta .webp, .jpg, .png o .gif
-    image: 'https://images.unsplash.com/photo-1555529669-e69e788fe9f4?auto=format&fit=crop&w=1200&q=80',
+    image: '/image.png',
     imageAlt: 'Clientes recorriendo un centro comercial moderno',
     content: [
       'A pesar del crecimiento acelerado del e-commerce, más del 70% de las decisiones de compra de alto valor siguen ocurriendo o cerrándose en espacios físicos. El consumidor moderno no busca elegir entre lo digital y lo presencial: espera la velocidad y precisión de lo digital dentro de la tienda física.',
       'El reto actual no es atraer tráfico a sucursal, sino evitar la fricción una vez que el cliente cruza la puerta. Filas extensas, falta de visibilidad de inventario y tiempos de espera prolongados erosionan la experiencia en cuestión de minutos.',
-      'Integrar empleados digitales con inteligencia artificial en puntos estratégicos permite responder consultas al instante, guiar al visitante por el establecimiento y liberar al equipo humano para cerrar ventas consultivas de mayor valor.',
+      'Integrar empleados digitales con inteligencia artificial con puntos estratégicos permite responder consultas al instante, guiar al visitante por el establecimiento y liberar al equipo humano para cerrar ventas consultivas de mayor valor.',
     ],
   },
   {
