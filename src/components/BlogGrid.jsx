@@ -1,6 +1,5 @@
 // src/components/BlogGrid.jsx
 import React, { useState, useMemo } from 'react';
-import { BLOG_CATEGORIES } from '../data/blogPosts';
 
 // Subcomponente con efecto Spotlight reactivo al mouse (estilo Linear/Vercel)
 function SpotlightCard({ href, className = '', children }) {
@@ -33,13 +32,19 @@ function SpotlightCard({ href, className = '', children }) {
   );
 }
 
-export default function BlogGrid({ posts }) {
+export default function BlogGrid({ posts = [] }) {
   const [activeCategory, setActiveCategory] = useState('Todos');
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'list'
 
+  // Categorías dinámicas generadas a partir de los artículos de Sanity
+  const categories = useMemo(() => {
+    const unique = new Set(posts.map((p) => p?.category).filter(Boolean));
+    return ['Todos', ...Array.from(unique)];
+  }, [posts]);
+
   const featuredPost = useMemo(
-    () => posts.find((post) => post.featured) || posts[0],
+    () => posts.find((post) => post?.featured) || posts[0] || null,
     [posts]
   );
 
@@ -48,10 +53,10 @@ export default function BlogGrid({ posts }) {
   const matchesSearch = (post) => {
     if (!normalizedQuery) return true;
     return (
-      post.title.toLowerCase().includes(normalizedQuery) ||
-      post.excerpt.toLowerCase().includes(normalizedQuery) ||
-      post.category.toLowerCase().includes(normalizedQuery) ||
-      post.industry.toLowerCase().includes(normalizedQuery)
+      (post.title || '').toLowerCase().includes(normalizedQuery) ||
+      (post.excerpt || '').toLowerCase().includes(normalizedQuery) ||
+      (post.category || '').toLowerCase().includes(normalizedQuery) ||
+      (post.industry || '').toLowerCase().includes(normalizedQuery)
     );
   };
 
@@ -62,7 +67,8 @@ export default function BlogGrid({ posts }) {
 
   const filteredPosts = useMemo(() => {
     return posts.filter((post) => {
-      if (showFeatured && post.slug === featuredPost.slug) return false;
+      if (!post) return false;
+      if (showFeatured && post.slug === featuredPost?.slug) return false;
       const matchesCat =
         activeCategory === 'Todos' || post.category === activeCategory;
       return matchesCat && matchesSearch(post);
@@ -77,7 +83,7 @@ export default function BlogGrid({ posts }) {
         
         {/* Pills de Categorías (scroll horizontal suave en móvil) */}
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
-          {BLOG_CATEGORIES.map((category) => {
+          {categories.map((category) => {
             const isActive = activeCategory === category;
             return (
               <button
@@ -177,12 +183,14 @@ export default function BlogGrid({ posts }) {
         >
           {/* Imagen / GIF con zoom cinematográfico */}
           <div className="lg:col-span-7 relative min-h-[260px] sm:min-h-[360px] lg:min-h-[420px] overflow-hidden bg-slate-200 dark:bg-white/5">
-            <img
-              src={featuredPost.image}
-              alt={featuredPost.imageAlt}
-              loading="eager"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-            />
+            {featuredPost.image && (
+              <img
+                src={featuredPost.image}
+                alt={featuredPost.imageAlt || featuredPost.title || ''}
+                loading="eager"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-black/15"></div>
 
             {/* Badge flotante */}
@@ -190,9 +198,11 @@ export default function BlogGrid({ posts }) {
               <span className="px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md text-white font-poppins font-semibold text-[10px] uppercase tracking-[0.2em] border border-white/15">
                 Destacado
               </span>
-              <span className="px-3 py-1.5 rounded-full bg-[#a100ff]/90 backdrop-blur-md text-white font-gilroy font-semibold text-[11px]">
-                {featuredPost.category}
-              </span>
+              {featuredPost.category && (
+                <span className="px-3 py-1.5 rounded-full bg-[#a100ff]/90 backdrop-blur-md text-white font-gilroy font-semibold text-[11px]">
+                  {featuredPost.category}
+                </span>
+              )}
             </div>
           </div>
 
@@ -200,23 +210,25 @@ export default function BlogGrid({ posts }) {
           <div className="lg:col-span-5 relative z-10 p-7 sm:p-10 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div className="flex items-center gap-2.5 text-xs font-gilroy text-slate-500 dark:text-gray-400">
-                <span>{featuredPost.date}</span>
-                <span>•</span>
-                <span>{featuredPost.readTime}</span>
+                {featuredPost.date && <span>{featuredPost.date}</span>}
+                {featuredPost.date && featuredPost.readTime && <span>•</span>}
+                {featuredPost.readTime && <span>{featuredPost.readTime}</span>}
               </div>
 
               <h2 className="font-poppins font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight leading-[1.18] group-hover:text-[#a100ff] dark:group-hover:text-[#c084fc] transition-colors">
                 {featuredPost.title}
               </h2>
 
-              <p className="font-gilroy text-sm sm:text-base text-slate-600 dark:text-gray-300 leading-relaxed">
-                {featuredPost.excerpt}
-              </p>
+              {featuredPost.excerpt && (
+                <p className="font-gilroy text-sm sm:text-base text-slate-600 dark:text-gray-300 leading-relaxed">
+                  {featuredPost.excerpt}
+                </p>
+              )}
             </div>
 
             <div className="pt-5 border-t border-slate-200/70 dark:border-white/[0.08] flex items-center justify-between">
               <span className="font-gilroy font-semibold text-xs uppercase tracking-wider text-[#906ef1]">
-                {featuredPost.industry}
+                {featuredPost.industry || ''}
               </span>
 
               <span className="inline-flex items-center gap-2 font-poppins font-semibold text-sm text-slate-900 dark:text-white group-hover:text-[#437ceb] transition-colors">
@@ -275,36 +287,42 @@ export default function BlogGrid({ posts }) {
                 className="flex flex-col rounded-[28px] bg-white/85 dark:bg-[#101018]/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.08] hover:border-[#906ef1]/50 hover:-translate-y-1 transition-all duration-500"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-200 dark:bg-white/5">
-                  <img
-                    src={post.image}
-                    alt={post.imageAlt}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                  <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white font-gilroy font-semibold text-[10px] uppercase tracking-wider border border-white/10">
-                    {post.category}
-                  </span>
+                  {post.image && (
+                    <img
+                      src={post.image}
+                      alt={post.imageAlt || post.title || ''}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  )}
+                  {post.category && (
+                    <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white font-gilroy font-semibold text-[10px] uppercase tracking-wider border border-white/10">
+                      {post.category}
+                    </span>
+                  )}
                 </div>
 
                 <div className="relative z-10 flex flex-col flex-1 justify-between p-6 space-y-4">
                   <div className="space-y-2.5">
                     <div className="flex items-center gap-2 text-[11px] font-gilroy text-slate-500 dark:text-gray-400">
-                      <span>{post.date}</span>
-                      <span>•</span>
-                      <span>{post.readTime}</span>
+                      {post.date && <span>{post.date}</span>}
+                      {post.date && post.readTime && <span>•</span>}
+                      {post.readTime && <span>{post.readTime}</span>}
                     </div>
 
                     <h4 className="font-poppins font-bold text-lg text-slate-900 dark:text-white leading-snug group-hover:text-[#a100ff] dark:group-hover:text-[#c084fc] transition-colors line-clamp-3">
                       {post.title}
                     </h4>
 
-                    <p className="font-gilroy text-sm text-slate-600 dark:text-gray-400 leading-relaxed line-clamp-2">
-                      {post.excerpt}
-                    </p>
+                    {post.excerpt && (
+                      <p className="font-gilroy text-sm text-slate-600 dark:text-gray-400 leading-relaxed line-clamp-2">
+                        {post.excerpt}
+                      </p>
+                    )}
                   </div>
 
                   <div className="pt-4 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-between text-xs font-gilroy font-semibold">
-                    <span className="text-[#906ef1]">{post.industry}</span>
+                    <span className="text-[#906ef1]">{post.industry || ''}</span>
                     <span className="text-slate-700 dark:text-gray-300 group-hover:text-[#437ceb] inline-flex items-center gap-1 transition-colors">
                       Leer →
                     </span>
@@ -328,27 +346,39 @@ export default function BlogGrid({ posts }) {
                   </span>
 
                   <div className="w-20 h-16 shrink-0 rounded-xl overflow-hidden bg-slate-200 dark:bg-white/5">
-                    <img
-                      src={post.image}
-                      alt={post.imageAlt}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    />
+                    {post.image && (
+                      <img
+                        src={post.image}
+                        alt={post.imageAlt || post.title || ''}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      />
+                    )}
                   </div>
 
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2 text-[11px] font-gilroy">
-                      <span className="text-[#a100ff] font-bold uppercase tracking-wider">
-                        {post.category}
-                      </span>
-                      <span className="text-slate-400">•</span>
-                      <span className="text-slate-500 dark:text-gray-400">
-                        {post.date}
-                      </span>
-                      <span className="text-slate-400">•</span>
-                      <span className="text-slate-500 dark:text-gray-400">
-                        {post.readTime}
-                      </span>
+                      {post.category && (
+                        <span className="text-[#a100ff] font-bold uppercase tracking-wider">
+                          {post.category}
+                        </span>
+                      )}
+                      {post.category && post.date && (
+                        <span className="text-slate-400">•</span>
+                      )}
+                      {post.date && (
+                        <span className="text-slate-500 dark:text-gray-400">
+                          {post.date}
+                        </span>
+                      )}
+                      {post.date && post.readTime && (
+                        <span className="text-slate-400">•</span>
+                      )}
+                      {post.readTime && (
+                        <span className="text-slate-500 dark:text-gray-400">
+                          {post.readTime}
+                        </span>
+                      )}
                     </div>
                     <h4 className="font-poppins font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-[#a100ff] dark:group-hover:text-[#c084fc] transition-colors">
                       {post.title}
@@ -358,7 +388,7 @@ export default function BlogGrid({ posts }) {
 
                 <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 pl-0 sm:pl-4">
                   <span className="text-xs font-gilroy font-medium text-slate-500 dark:text-gray-400">
-                    {post.industry}
+                    {post.industry || ''}
                   </span>
                   <span className="w-9 h-9 rounded-full border border-slate-200 dark:border-white/10 group-hover:border-[#a100ff] group-hover:bg-[#a100ff] group-hover:text-white flex items-center justify-center transition-all duration-300">
                     <svg className="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

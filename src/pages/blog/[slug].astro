@@ -2,21 +2,26 @@
 // src/pages/blog/[slug].astro
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
-import { blogPosts } from '../../data/blogPosts.js';
+import ArticleBody from '../../components/ArticleBody.jsx';
+import { getAllPosts } from '../../lib/sanity.js';
 
-export function getStaticPaths() {
-  return blogPosts.map((post) => ({
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  return posts.map((post) => ({
     params: { slug: post.slug },
-    props: { post },
+    props: { post, allPosts: posts },
   }));
 }
 
-const { post } = Astro.props;
+const { post, allPosts = [] } = Astro.props;
+
+// Si en dev mode Astro no pasó allPosts, los obtenemos directo
+const postsList = allPosts.length > 0 ? allPosts : await getAllPosts();
 
 // Artículos relacionados (prioriza misma categoría)
-const relatedPosts = blogPosts
-  .filter((p) => p.slug !== post.slug)
-  .sort((a, b) => (a.category === post.category ? -1 : 1))
+const relatedPosts = postsList
+  .filter((p) => p.slug !== post?.slug)
+  .sort((a, b) => (a.category === post?.category ? -1 : 1))
   .slice(0, 2);
 
 const shareUrl = `https://domahumans.com/blog/${post.slug}`;
@@ -210,11 +215,7 @@ const linkedInShare = `https://www.linkedin.com/sharing/share-offsite/?url=${enc
             id="article-prose"
             class="space-y-7 font-gilroy text-base sm:text-[18px] text-slate-700 dark:text-gray-300 leading-[1.85] transition-all duration-300"
           >
-            {post.content.map((paragraph, index) => (
-              <p class={index === 0 ? 'text-lg sm:text-[21px] text-slate-900 dark:text-white font-medium leading-[1.7] pb-2 border-b border-slate-200/70 dark:border-white/[0.07]' : ''}>
-                {paragraph}
-              </p>
-            ))}
+            <ArticleBody client:visible content={post.content} />
           </div>
 
           <!-- CTA Conversión Estilo DOMA -->
@@ -364,52 +365,6 @@ const linkedInShare = `https://www.linkedin.com/sharing/share-offsite/?url=${enc
 </Layout>
 
 <script>
-
-
-// 4. Toggle de tema claro / oscuro con onda radial
-  const themeBtn = document.getElementById('blog-theme-toggle');
-
-  if (themeBtn) {
-    themeBtn.addEventListener('click', (e) => {
-      const html = document.documentElement;
-      const isDark = html.classList.contains('dark');
-      const nextTheme = isDark ? 'light' : 'dark';
-
-      const applyTheme = () => {
-        html.classList.toggle('dark', nextTheme === 'dark');
-        localStorage.setItem('theme', nextTheme);
-      };
-
-      if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        applyTheme();
-        return;
-      }
-
-      const x = e.clientX;
-      const y = e.clientY;
-      const endRadius = Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y)
-      );
-
-      const transition = document.startViewTransition(applyTheme);
-      transition.ready.then(() => {
-        document.documentElement.animate(
-          {
-            clipPath: [
-              `circle(0px at ${x}px ${y}px)`,
-              `circle(${endRadius}px at ${x}px ${y}px)`,
-            ],
-          },
-          {
-            duration: 500,
-            easing: 'ease-in-out',
-            pseudoElement: '::view-transition-new(root)',
-          }
-        );
-      });
-    });
-  }
   // 1. Barra de progreso y porcentaje de lectura sincronizados (Desktop + Móvil)
   const progressBar = document.getElementById('reading-progress');
   const progressLabels = document.querySelectorAll('[data-progress-text]');
@@ -493,4 +448,49 @@ const linkedInShare = `https://www.linkedin.com/sharing/share-offsite/?url=${enc
   normalBtn?.addEventListener('click', () => applyFontSize(false));
   largeBtn?.addEventListener('click', () => applyFontSize(true));
   mobileFontToggle?.addEventListener('click', () => applyFontSize(!isLargeFont));
+
+  // 4. Toggle de tema claro / oscuro con onda radial
+  const themeBtn = document.getElementById('blog-theme-toggle');
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', (e) => {
+      const html = document.documentElement;
+      const isDark = html.classList.contains('dark');
+      const nextTheme = isDark ? 'light' : 'dark';
+
+      const applyTheme = () => {
+        html.classList.toggle('dark', nextTheme === 'dark');
+        localStorage.setItem('theme', nextTheme);
+      };
+
+      if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        applyTheme();
+        return;
+      }
+
+      const x = e.clientX;
+      const y = e.clientY;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      const transition = document.startViewTransition(applyTheme);
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 500,
+            easing: 'ease-in-out',
+            pseudoElement: '::view-transition-new(root)',
+          }
+        );
+      });
+    });
+  }
 </script>
